@@ -4,425 +4,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SITE-66 | Foundation Network</title>
+<title>SITE-66 | Database</title>
 
 <style>
+/* ==============================
+   GLOBAL SETTINGS
+============================== */
+
 * {
     box-sizing: border-box;
 }
 
-:root {
-    --background: #070b10;
-    --panel: #0d141d;
-    --panel-light: #121d29;
-    --border: #243647;
-    --blue: #348bd0;
-    --blue-light: #75baff;
-    --text: #e5edf5;
-    --muted: #8293a4;
-    --green: #4acb82;
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #030609;
+    color: #a9c9df;
+    font-family: "Courier New", monospace;
 }
 
 body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font-family: Arial, sans-serif;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
-a {
-    color: inherit;
+/* ==============================
+   RETRO COMPUTER BACKGROUND
+============================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(130, 190, 255, 0.035) 0px,
+            rgba(130, 190, 255, 0.035) 1px,
+            transparent 2px,
+            transparent 4px
+        );
+
+    animation: scanMove 8s linear infinite;
 }
 
-/* HEADER */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9;
 
-.top-bar {
-    height: 4px;
-    background: var(--blue);
-    box-shadow: 0 0 18px #348bd066;
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(0, 0, 0, 0.85) 100%
+        );
+
+    box-shadow: inset 0 0 100px #000;
 }
 
-header {
-    min-height: 85px;
-    padding: 18px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    background: #0a111a;
-    border-bottom: 1px solid var(--border);
+@keyframes scanMove {
+    from { background-position: 0 0; }
+    to { background-position: 0 100px; }
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+@keyframes flicker {
+    0%, 97%, 100% { opacity: 1; }
+    98% { opacity: 0.96; }
+    99% { opacity: 0.99; }
 }
 
-.brand-mark {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--blue);
-    color: var(--blue-light);
-    font-weight: bold;
-    font-size: 17px;
+/* ==============================
+   BACKGROUND GRID
+============================== */
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(22, 119, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(22, 119, 255, 0.035) 1px, transparent 1px);
+
+    background-size: 45px 45px;
 }
 
-.brand h1 {
-    margin: 0;
-    font-size: 19px;
-    letter-spacing: 4px;
-}
-
-.brand p {
-    margin: 5px 0 0;
-    color: var(--muted);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 5px;
-}
-
-nav a {
-    padding: 11px 12px;
-    text-decoration: none;
-    color: #a9bac9;
-    font-size: 10px;
-    letter-spacing: 1px;
-    border-bottom: 2px solid transparent;
-    transition: .2s;
-}
-
-nav a:hover,
-nav a.active {
-    color: white;
-    border-bottom-color: var(--blue);
-    background: #348bd014;
-}
-
-/* PAGE */
+/* ==============================
+   MAIN CONTAINER
+============================== */
 
 .container {
-    width: 90%;
-    max-width: 1350px;
-    margin: auto;
-}
-
-/* PAGE LABEL */
-
-.page-label {
-    margin-top: 35px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.page-label span {
-    color: var(--green);
-}
-
-/* HERO */
-
-.hero {
-    margin-top: 22px;
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 25px;
-}
-
-.hero-main {
-    min-height: 330px;
-    padding: 45px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background:
-        linear-gradient(110deg, #101d2b, #0b121b 70%);
-    border: 1px solid var(--border);
     position: relative;
-    overflow: hidden;
+    z-index: 2;
+
+    width: min(900px, 92%);
+    margin: 65px auto;
+    padding: 25px;
+
+    border: 1px solid #244b68;
+    background: rgba(3, 10, 17, 0.88);
+
+    box-shadow:
+        0 0 25px rgba(22, 119, 255, 0.08),
+        inset 0 0 30px rgba(22, 119, 255, 0.035);
+
+    animation: flicker 6s infinite;
 }
 
-.hero-main::after {
-    content: "66";
-    position: absolute;
-    right: 25px;
-    bottom: -65px;
-    font-size: 260px;
-    font-weight: bold;
-    color: #ffffff06;
-    pointer-events: none;
-}
+/* ==============================
+   HEADER
+============================== */
 
-.classification {
-    color: var(--blue-light);
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-.codename {
-    margin: 20px 0 5px;
-    font-size: clamp(55px, 8vw, 105px);
-    letter-spacing: 8px;
-    line-height: 1;
-}
-
-.real-name {
-    color: #a5b7c8;
-    font-size: 17px;
-    letter-spacing: 5px;
-}
-
-.assignment {
-    margin-top: 25px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.8;
-}
-
-.assignment strong {
-    color: var(--text);
-}
-
-.status-line {
-    margin-top: 28px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--green);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--green);
-    border-radius: 50%;
-    box-shadow: 0 0 10px var(--green);
-}
-
-/* PHOTO */
-
-.photo-panel {
-    padding: 12px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-}
-
-.profile-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 300px;
-    max-height: 350px;
-    object-fit: cover;
-    background: #080d13;
-}
-
-.photo-caption {
-    padding: 12px 5px 3px;
-    color: var(--muted);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-/* SECTION HEADINGS */
-
-.section-heading {
-    margin: 45px 0 16px;
+.header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+    flex-wrap: wrap;
+
+    padding-bottom: 15px;
+    border-bottom: 1px solid #244b68;
 }
 
-.section-heading h2 {
-    margin: 0;
-    font-size: 13px;
+.header-left {
+    color: #b9dfff;
+    font-size: 14px;
     letter-spacing: 3px;
 }
 
-.section-heading span {
-    color: var(--muted);
-    font-size: 9px;
+.header-right {
+    color: #66869f;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* ==============================
+   TERMINAL INTRO
+============================== */
+
+.terminal {
+    margin-top: 25px;
+    padding: 18px;
+
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #172f42;
+
+    color: #789bb5;
+    font-size: 12px;
+    line-height: 2;
     letter-spacing: 1px;
 }
 
-/* INFORMATION */
+.terminal .blue {
+    color: #45aaff;
+}
 
-.info-grid {
+.terminal .green {
+    color: #77c9a0;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    margin-left: 4px;
+    vertical-align: middle;
+    background: #45aaff;
+    animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+    to { visibility: hidden; }
+}
+
+/* ==============================
+   MENU TITLE
+============================== */
+
+.menu-heading {
+    margin: 30px 0 15px;
+
+    color: #6f91aa;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.menu-heading::before {
+    content: "// ";
+    color: #278bd0;
+}
+
+/* ==============================
+   BUTTON GRID
+============================== */
+
+.button-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-}
-
-.info-card {
-    padding: 18px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    transition: .2s;
-}
-
-.info-card:hover {
-    border-color: var(--blue);
-}
-
-.info-label {
-    color: var(--muted);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-.info-value {
-    margin-top: 10px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-/* DATABASE LINKS */
-
-.database-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
 }
 
-.database-card {
-    min-height: 150px;
-    padding: 22px;
+.menu-button {
+    position: relative;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-decoration: none;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    transition: .2s;
-}
-
-.database-card:hover {
-    background: var(--panel-light);
-    border-color: var(--blue);
-    transform: translateY(-3px);
-}
-
-.card-top {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-}
+    justify-content: space-between;
 
-.card-number {
-    color: var(--blue-light);
-    font-size: 10px;
+    min-height: 58px;
+    padding: 15px 18px;
+
+    background: rgba(7, 20, 31, 0.9);
+    border: 1px solid #244b68;
+
+    color: #a9c9df;
+    text-decoration: none;
+
+    font-family: "Courier New", monospace;
+    font-size: 12px;
     letter-spacing: 2px;
+
+    transition: 0.2s ease;
 }
 
-.card-arrow {
-    color: var(--muted);
-    font-size: 18px;
+.menu-button span:last-child {
+    color: #397ba8;
+    font-size: 11px;
 }
 
-.database-card h3 {
-    margin: 20px 0 8px;
-    font-size: 15px;
-    letter-spacing: 2px;
+.menu-button:hover {
+    color: white;
+    background: rgba(15, 65, 100, 0.35);
+    border-color: #319eea;
+
+    box-shadow:
+        0 0 12px rgba(22, 119, 255, 0.25),
+        inset 0 0 15px rgba(22, 119, 255, 0.08);
+
+    transform: translateY(-2px);
 }
 
-.database-card p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.6;
+.menu-button:hover span:last-child {
+    color: #8bcfff;
 }
 
-/* FOOTER */
+/* ==============================
+   SYSTEM FOOTER
+============================== */
 
-footer {
-    margin-top: 65px;
-    padding: 25px 5%;
+.system-footer {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
-    background: #080d13;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 9px;
+
+    margin-top: 35px;
+    padding-top: 15px;
+
+    border-top: 1px solid #244b68;
+
+    color: #526e83;
+    font-size: 10px;
     letter-spacing: 2px;
 }
 
-/* MOBILE */
+.online {
+    color: #77c9a0;
+}
 
-@media (max-width: 950px) {
-    header {
+.footer-version {
+    color: #42647e;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+    .container {
+        margin: 25px auto;
+        padding: 16px;
+    }
+
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    nav {
-        justify-content: flex-start;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-    }
-
-    .photo-panel {
-        max-width: 350px;
-    }
-
-    .info-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .database-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 550px) {
-    .container {
-        width: 92%;
-    }
-
-    .hero-main {
-        padding: 28px;
-    }
-
-    .codename {
-        font-size: 53px;
-        letter-spacing: 4px;
-    }
-
-    .real-name {
-        font-size: 13px;
-        letter-spacing: 3px;
-    }
-
-    .info-grid,
-    .database-grid {
-        grid-template-columns: 1fr;
-    }
-
-    nav a {
-        padding: 9px 7px;
-        font-size: 9px;
-    }
-
-    footer {
+    .system-footer {
         flex-direction: column;
     }
 }
@@ -431,216 +310,113 @@ footer {
 
 <body>
 
-<div class="top-bar"></div>
-
-<header>
-    <div class="brand">
-        <div class="brand-mark">66</div>
-        <div>
-            <h1>SITE-66</h1>
-            <p>FOUNDATION SECURE NETWORK</p>
-        </div>
-    </div>
-
-    <nav>
-        <a href="home.html" class="active">HOME</a>
-        <a href="personnel.html">PERSONNEL</a>
-        <a href="incidents.html">INCIDENT REPORTS</a>
-        <a href="archives.html">ARCHIVES</a>
-        <a href="journal.html">JOURNAL</a>
-        <a href="playlist.html">PLAYLIST</a>
-        <a href="relations.html">RELATIONS</a>
-        <a href="profile.html">PROFILE</a>
-    </nav>
-</header>
+<div class="background-grid"></div>
 
 <main class="container">
 
-    <div class="page-label">
-        <div>SITE-66 / PERSONNEL DATABASE / HOME</div>
-        <div><span>● SYSTEM ONLINE</span></div>
-    </div>
+    <!-- HEADER -->
 
-    <section class="hero">
-
-        <div class="hero-main">
-
-            <div class="classification">
-                FOUNDATION PERSONNEL // IDENTIFICATION
-            </div>
-
-            <h1 class="codename">MERCER</h1>
-
-            <div class="real-name">CONNOR REDMEN</div>
-
-            <div class="assignment">
-                MASTER SERGEANT<br>
-                <strong>GENERAL SECURITY DEPARTMENT</strong><br>
-                ASSIGNED TO SCP SITE-66
-            </div>
-
-            <div class="status-line">
-                <span class="status-dot"></span>
-                ACTIVE PERSONNEL
-            </div>
-
+    <header class="header">
+        <div class="header-left">
+            FOUNDATION // SITE-66
         </div>
 
-        <div class="photo-panel">
-            <img
-                src="assets/mercer.jpg"
-                alt="Connor Redmen"
-                class="profile-image"
-            >
-            <div class="photo-caption">
-                PERSONNEL IDENTIFICATION // MERCER
-            </div>
+        <div class="header-right">
+            SECURE NETWORK
+        </div>
+    </header>
+
+
+    <!-- TERMINAL -->
+
+    <section class="terminal">
+        <div>
+            <span class="blue">SYSTEM:</span>
+            SITE-66 DATABASE INTERFACE
         </div>
 
+        <div>
+            <span class="blue">CONNECTION:</span>
+            <span class="green">ESTABLISHED</span>
+        </div>
+
+        <div>
+            <span class="blue">DATABASE:</span>
+            <span class="green">ONLINE</span>
+        </div>
+
+        <div>
+            <span class="blue">ACCESS:</span>
+            AUTHORIZED PERSONNEL
+        </div>
+
+        <div>
+            <span class="blue">AWAITING INPUT</span>
+            <span class="cursor"></span>
+        </div>
     </section>
 
-    <div class="section-heading">
-        <h2>PERSONNEL INFORMATION</h2>
-        <span>RECORD 066-CR</span>
+
+    <!-- NAVIGATION -->
+
+    <div class="menu-heading">
+        DATABASE DIRECTORY
     </div>
 
-    <section class="info-grid">
+    <nav class="button-grid">
 
-        <div class="info-card">
-            <div class="info-label">FULL NAME</div>
-            <div class="info-value">Connor Redmen</div>
-        </div>
-
-        <div class="info-card">
-            <div class="info-label">CODENAME</div>
-            <div class="info-value">Mercer</div>
-        </div>
-
-        <div class="info-card">
-            <div class="info-label">DATE OF BIRTH</div>
-            <div class="info-value">03/09/1999</div>
-        </div>
-
-        <div class="info-card">
-            <div class="info-label">BLOOD TYPE</div>
-            <div class="info-value">B-</div>
-        </div>
-
-        <div class="info-card">
-            <div class="info-label">RANK</div>
-            <div class="info-value">MASTER SERGEANT</div>
-        </div>
-
-        <div class="info-card">
-            <div class="info-label">DEPARTMENT</div>
-            <div class="info-value">GENSEC</div>
-        </div>
-
-        <div class="info-card">
-            <div class="info-label">STATUS</div>
-            <div class="info-value">ACTIVE</div>
-        </div>
-
-        <div class="info-card">
-            <div class="info-label">IDENTIFYING MARK</div>
-            <div class="info-value">RIGHT ARM BURN MARK</div>
-        </div>
-
-    </section>
-
-    <div class="section-heading">
-        <h2>DATABASE ACCESS</h2>
-        <span>SELECT A RECORD TO CONTINUE</span>
-    </div>
-
-    <section class="database-grid">
-
-        <a href="profile.html" class="database-card">
-            <div class="card-top">
-                <span class="card-number">01 / PERSONNEL</span>
-                <span class="card-arrow">↗</span>
-            </div>
-            <div>
-                <h3>PERSONNEL PROFILE</h3>
-                <p>View Mercer's complete personnel file and biography.</p>
-            </div>
+        <a href="personnel.html" class="menu-button">
+            <span>PERSONNEL FILES</span>
+            <span>[ 01 ]</span>
         </a>
 
-        <a href="relations.html" class="database-card">
-            <div class="card-top">
-                <span class="card-number">02 / RELATIONS</span>
-                <span class="card-arrow">↗</span>
-            </div>
-            <div>
-                <h3>RELATIONS DATABASE</h3>
-                <p>Personnel connections, relationships, and affiliations.</p>
-            </div>
+        <a href="incidents.html" class="menu-button">
+            <span>INCIDENT REPORTS</span>
+            <span>[ 02 ]</span>
         </a>
 
-        <a href="incidents.html" class="database-card">
-            <div class="card-top">
-                <span class="card-number">03 / SECURITY</span>
-                <span class="card-arrow">↗</span>
-            </div>
-            <div>
-                <h3>INCIDENT REPORTS</h3>
-                <p>Documented incidents and security reports.</p>
-            </div>
+        <a href="archives.html" class="menu-button">
+            <span>ARCHIVES</span>
+            <span>[ 03 ]</span>
         </a>
 
-        <a href="journal.html" class="database-card">
-            <div class="card-top">
-                <span class="card-number">04 / PERSONAL</span>
-                <span class="card-arrow">↗</span>
-            </div>
-            <div>
-                <h3>PERSONAL JOURNAL</h3>
-                <p>Private entries and archived personal thoughts.</p>
-            </div>
+        <a href="journal.html" class="menu-button">
+            <span>PERSONAL JOURNAL</span>
+            <span>[ 04 ]</span>
         </a>
 
-        <a href="playlist.html" class="database-card">
-            <div class="card-top">
-                <span class="card-number">05 / AUDIO</span>
-                <span class="card-arrow">↗</span>
-            </div>
-            <div>
-                <h3>PERSONNEL PLAYLIST</h3>
-                <p>Audio archive associated with Connor Redmen.</p>
-            </div>
+        <a href="playlist.html" class="menu-button">
+            <span>AUDIO DATABASE</span>
+            <span>[ 05 ]</span>
         </a>
 
-        <a href="archives.html" class="database-card">
-            <div class="card-top">
-                <span class="card-number">06 / ARCHIVES</span>
-                <span class="card-arrow">↗</span>
-            </div>
-            <div>
-                <h3>FOUNDATION ARCHIVES</h3>
-                <p>Historical records and classified documents.</p>
-            </div>
+        <a href="relations.html" class="menu-button">
+            <span>RELATIONS</span>
+            <span>[ 06 ]</span>
         </a>
 
-        <a href="personnel.html" class="database-card">
-            <div class="card-top">
-                <span class="card-number">07 / DIRECTORY</span>
-                <span class="card-arrow">↗</span>
-            </div>
-            <div>
-                <h3>PERSONNEL DIRECTORY</h3>
-                <p>Browse Foundation personnel records.</p>
-            </div>
+        <a href="profile.html" class="menu-button">
+            <span>PERSONNEL PROFILE</span>
+            <span>[ 07 ]</span>
         </a>
 
-    </section>
+    </nav>
+
+
+    <!-- FOOTER -->
+
+    <footer class="system-footer">
+        <div>
+            SYSTEM STATUS:
+            <span class="online">OPERATIONAL</span>
+        </div>
+
+        <div class="footer-version">
+            SITE-66 DATABASE // TERMINAL 01
+        </div>
+    </footer>
 
 </main>
-
-<footer>
-    <div>SITE-66 FOUNDATION DATABASE</div>
-    <div>PERSONNEL RECORD // MERCER</div>
-    <div>UNAUTHORIZED ACCESS PROHIBITED</div>
-</footer>
 
 </body>
 </html>
