@@ -7,6 +7,7 @@
 <title>SITE-66 | Database</title>
 
 <style>
+
 /* ==============================
    GLOBAL SETTINGS
 ============================== */
@@ -29,7 +30,7 @@ body {
 }
 
 /* ==============================
-   RETRO COMPUTER BACKGROUND
+   CRT SCANLINES
 ============================== */
 
 body::before {
@@ -69,14 +70,27 @@ body::after {
 }
 
 @keyframes scanMove {
-    from { background-position: 0 0; }
-    to { background-position: 0 100px; }
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 100px;
+    }
 }
 
 @keyframes flicker {
-    0%, 97%, 100% { opacity: 1; }
-    98% { opacity: 0.96; }
-    99% { opacity: 0.99; }
+    0%, 97%, 100% {
+        opacity: 1;
+    }
+
+    98% {
+        opacity: 0.96;
+    }
+
+    99% {
+        opacity: 0.99;
+    }
 }
 
 /* ==============================
@@ -90,8 +104,15 @@ body::after {
     pointer-events: none;
 
     background-image:
-        linear-gradient(rgba(22, 119, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(22, 119, 255, 0.035) 1px, transparent 1px);
+        linear-gradient(
+            rgba(22, 119, 255, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(22, 119, 255, 0.035) 1px,
+            transparent 1px
+        );
 
     background-size: 45px 45px;
 }
@@ -109,6 +130,7 @@ body::after {
     padding: 25px;
 
     border: 1px solid #244b68;
+
     background: rgba(3, 10, 17, 0.88);
 
     box-shadow:
@@ -146,7 +168,7 @@ body::after {
 }
 
 /* ==============================
-   TERMINAL INTRO
+   TERMINAL
 ============================== */
 
 .terminal {
@@ -170,22 +192,30 @@ body::after {
     color: #77c9a0;
 }
 
+/* ==============================
+   BLINKING CURSOR
+============================== */
+
 .cursor {
     display: inline-block;
     width: 8px;
     height: 14px;
     margin-left: 4px;
     vertical-align: middle;
+
     background: #45aaff;
+
     animation: blink 1s steps(2, start) infinite;
 }
 
 @keyframes blink {
-    to { visibility: hidden; }
+    to {
+        visibility: hidden;
+    }
 }
 
 /* ==============================
-   MENU TITLE
+   MENU HEADING
 ============================== */
 
 .menu-heading {
@@ -211,8 +241,13 @@ body::after {
     gap: 12px;
 }
 
+/* ==============================
+   MENU BUTTONS
+============================== */
+
 .menu-button {
     position: relative;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -240,7 +275,9 @@ body::after {
 
 .menu-button:hover {
     color: white;
+
     background: rgba(15, 65, 100, 0.35);
+
     border-color: #319eea;
 
     box-shadow:
@@ -283,10 +320,11 @@ body::after {
 }
 
 /* ==============================
-   RESPONSIVE
+   MOBILE
 ============================== */
 
 @media (max-width: 600px) {
+
     .container {
         margin: 25px auto;
         padding: 16px;
@@ -304,7 +342,9 @@ body::after {
     .system-footer {
         flex-direction: column;
     }
+
 }
+
 </style>
 </head>
 
@@ -317,6 +357,7 @@ body::after {
     <!-- HEADER -->
 
     <header class="header">
+
         <div class="header-left">
             FOUNDATION // SITE-66
         </div>
@@ -324,12 +365,14 @@ body::after {
         <div class="header-right">
             SECURE NETWORK
         </div>
+
     </header>
 
 
     <!-- TERMINAL -->
 
     <section class="terminal">
+
         <div>
             <span class="blue">SYSTEM:</span>
             SITE-66 DATABASE INTERFACE
@@ -354,6 +397,7 @@ body::after {
             <span class="blue">AWAITING INPUT</span>
             <span class="cursor"></span>
         </div>
+
     </section>
 
 
@@ -363,41 +407,32 @@ body::after {
         DATABASE DIRECTORY
     </div>
 
-    <nav class="button-grid">
 
-        <a href="personnel.html" class="menu-button">
-            <span>PERSONNEL FILES</span>
-            <span>[ 01 ]</span>
-        </a>
+    <nav class="button-grid">
 
         <a href="incidents.html" class="menu-button">
             <span>INCIDENT REPORTS</span>
-            <span>[ 02 ]</span>
-        </a>
-
-        <a href="archives.html" class="menu-button">
-            <span>ARCHIVES</span>
-            <span>[ 03 ]</span>
+            <span>[ 01 ]</span>
         </a>
 
         <a href="journal.html" class="menu-button">
             <span>PERSONAL JOURNAL</span>
-            <span>[ 04 ]</span>
+            <span>[ 02 ]</span>
         </a>
 
         <a href="playlist.html" class="menu-button">
             <span>AUDIO DATABASE</span>
-            <span>[ 05 ]</span>
+            <span>[ 03 ]</span>
         </a>
 
         <a href="relations.html" class="menu-button">
             <span>RELATIONS</span>
-            <span>[ 06 ]</span>
+            <span>[ 04 ]</span>
         </a>
 
         <a href="profile.html" class="menu-button">
             <span>PERSONNEL PROFILE</span>
-            <span>[ 07 ]</span>
+            <span>[ 05 ]</span>
         </a>
 
     </nav>
@@ -406,6 +441,7 @@ body::after {
     <!-- FOOTER -->
 
     <footer class="system-footer">
+
         <div>
             SYSTEM STATUS:
             <span class="online">OPERATIONAL</span>
@@ -414,6 +450,7 @@ body::after {
         <div class="footer-version">
             SITE-66 DATABASE // TERMINAL 01
         </div>
+
     </footer>
 
 </main>
