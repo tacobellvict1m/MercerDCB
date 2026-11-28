@@ -4,142 +4,261 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>SITE-66 | Mercer</title>
+<title>SITE-66 | Foundation Network</title>
 
 <style>
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --background: #070b10;
+    --panel: #0d141d;
+    --panel-light: #121d29;
+    --border: #243647;
+    --blue: #348bd0;
+    --blue-light: #75baff;
+    --text: #e5edf5;
+    --muted: #8293a4;
+    --green: #4acb82;
+}
+
 body {
     margin: 0;
-    background: #070b11;
-    color: #e5edf5;
-    font-family: "Courier New", monospace;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
 }
 
 /* HEADER */
 
+.top-bar {
+    height: 4px;
+    background: var(--blue);
+    box-shadow: 0 0 18px #348bd066;
+}
+
 header {
-    background: #0b1420;
-    border-bottom: 1px solid #23415d;
-    padding: 20px 6%;
-}
-
-.header-content {
+    min-height: 85px;
+    padding: 18px 5%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
+    justify-content: space-between;
+    gap: 25px;
+    background: #0a111a;
+    border-bottom: 1px solid var(--border);
 }
 
-.site-name h1 {
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--blue);
+    color: var(--blue-light);
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.brand h1 {
     margin: 0;
-    font-size: 23px;
+    font-size: 19px;
     letter-spacing: 4px;
 }
 
-.site-name p {
-    margin: 6px 0 0;
-    color: #7795af;
-    font-size: 10px;
+.brand p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 9px;
     letter-spacing: 2px;
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    justify-content: flex-end;
+    gap: 5px;
 }
 
 nav a {
-    color: #91a9bd;
+    padding: 11px 12px;
     text-decoration: none;
+    color: #a9bac9;
     font-size: 10px;
-    padding: 9px;
-    transition: 0.2s;
+    letter-spacing: 1px;
+    border-bottom: 2px solid transparent;
+    transition: .2s;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {
     color: white;
-    background: #142a40;
+    border-bottom-color: var(--blue);
+    background: #348bd014;
 }
 
-/* MAIN */
+/* PAGE */
 
 .container {
-    width: 88%;
-    max-width: 1100px;
-    margin: 45px auto;
+    width: 90%;
+    max-width: 1350px;
+    margin: auto;
 }
 
-/* PROFILE */
+/* PAGE LABEL */
 
-.profile {
+.page-label {
+    margin-top: 35px;
     display: flex;
-    align-items: center;
-    gap: 35px;
-    padding: 30px;
-    background: #0b1420;
-    border: 1px solid #1e3b55;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
-.profile-image {
-    width: 180px;
-    height: 220px;
-    object-fit: cover;
-    border: 1px solid #315b80;
+.page-label span {
+    color: var(--green);
 }
 
-.profile-info {
-    flex: 1;
+/* HERO */
+
+.hero {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 25px;
 }
 
-.label {
-    color: #579bd2;
+.hero-main {
+    min-height: 330px;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        linear-gradient(110deg, #101d2b, #0b121b 70%);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-main::after {
+    content: "66";
+    position: absolute;
+    right: 25px;
+    bottom: -65px;
+    font-size: 260px;
+    font-weight: bold;
+    color: #ffffff06;
+    pointer-events: none;
+}
+
+.classification {
+    color: var(--blue-light);
     font-size: 10px;
     letter-spacing: 3px;
 }
 
 .codename {
-    margin: 12px 0 5px;
-    font-size: clamp(40px, 7vw, 65px);
-    letter-spacing: 7px;
+    margin: 20px 0 5px;
+    font-size: clamp(55px, 8vw, 105px);
+    letter-spacing: 8px;
+    line-height: 1;
 }
 
 .real-name {
-    color: #91a9bd;
-    font-size: 16px;
-    letter-spacing: 3px;
+    color: #a5b7c8;
+    font-size: 17px;
+    letter-spacing: 5px;
 }
 
-.description {
-    color: #8295a6;
-    font-size: 12px;
+.assignment {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 11px;
     line-height: 1.8;
-    margin-top: 20px;
 }
 
-.status {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 8px 12px;
-    border: 1px solid #28543c;
-    color: #65ce89;
+.assignment strong {
+    color: var(--text);
+}
+
+.status-line {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--green);
     font-size: 10px;
+    letter-spacing: 2px;
 }
 
-/* SECTION TITLES */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--green);
+}
 
-.section-title {
-    margin: 40px 0 15px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #23415d;
-    color: #579bd2;
-    font-size: 12px;
+/* PHOTO */
+
+.photo-panel {
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.profile-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    max-height: 350px;
+    object-fit: cover;
+    background: #080d13;
+}
+
+.photo-caption {
+    padding: 12px 5px 3px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    margin: 45px 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 13px;
     letter-spacing: 3px;
+}
+
+.section-heading span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
 }
 
 /* INFORMATION */
@@ -151,94 +270,160 @@ nav a:hover {
 }
 
 .info-card {
-    padding: 16px;
-    background: #0b1420;
-    border: 1px solid #1e3449;
+    padding: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    transition: .2s;
+}
+
+.info-card:hover {
+    border-color: var(--blue);
 }
 
 .info-label {
-    color: #6e91ad;
+    color: var(--muted);
     font-size: 9px;
     letter-spacing: 2px;
 }
 
 .info-value {
-    margin-top: 9px;
-    font-size: 13px;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
 }
 
-/* PAGE LINKS */
+/* DATABASE LINKS */
 
-.page-grid {
+.database-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
 }
 
-.page-button {
-    padding: 20px;
-    background: #0b1420;
-    border: 1px solid #1e3449;
-    color: white;
+.database-card {
+    min-height: 150px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     text-decoration: none;
-    transition: 0.2s;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    transition: .2s;
 }
 
-.page-button:hover {
-    background: #102237;
-    border-color: #348bd0;
+.database-card:hover {
+    background: var(--panel-light);
+    border-color: var(--blue);
+    transform: translateY(-3px);
 }
 
-.page-button h3 {
-    margin: 0;
-    font-size: 14px;
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-number {
+    color: var(--blue-light);
+    font-size: 10px;
     letter-spacing: 2px;
 }
 
-.page-button p {
-    margin-bottom: 0;
-    color: #71879a;
+.card-arrow {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.database-card h3 {
+    margin: 20px 0 8px;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.database-card p {
+    margin: 0;
+    color: var(--muted);
     font-size: 10px;
+    line-height: 1.6;
 }
 
 /* FOOTER */
 
 footer {
-    margin-top: 60px;
-    padding: 25px;
-    text-align: center;
-    background: #05080d;
-    border-top: 1px solid #1e3449;
-    color: #61778a;
+    margin-top: 65px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #080d13;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
     font-size: 9px;
     letter-spacing: 2px;
 }
 
 /* MOBILE */
 
-@media (max-width: 750px) {
-    .profile {
-        flex-direction: column;
+@media (max-width: 950px) {
+    header {
         align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: flex-start;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-panel {
+        max-width: 350px;
     }
 
     .info-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .page-grid {
+    .database-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 550px) {
+    .container {
+        width: 92%;
+    }
+
+    .hero-main {
+        padding: 28px;
+    }
+
+    .codename {
+        font-size: 53px;
+        letter-spacing: 4px;
+    }
+
+    .real-name {
+        font-size: 13px;
+        letter-spacing: 3px;
+    }
+
     .info-grid,
-    .page-grid {
+    .database-grid {
         grid-template-columns: 1fr;
     }
 
-    nav {
-        gap: 3px;
+    nav a {
+        padding: 9px 7px;
+        font-size: 9px;
+    }
+
+    footer {
+        flex-direction: column;
     }
 }
 </style>
@@ -246,83 +431,89 @@ footer {
 
 <body>
 
-<header>
-    <div class="header-content">
+<div class="top-bar"></div>
 
-        <div class="site-name">
+<header>
+    <div class="brand">
+        <div class="brand-mark">66</div>
+        <div>
             <h1>SITE-66</h1>
             <p>FOUNDATION SECURE NETWORK</p>
         </div>
-
-        <nav>
-            <a href="home.html">HOME</a>
-            <a href="personnel.html">PERSONNEL</a>
-            <a href="incidents.html">INCIDENT REPORTS</a>
-            <a href="archives.html">ARCHIVES</a>
-            <a href="journal.html">JOURNAL</a>
-            <a href="playlist.html">PLAYLIST</a>
-            <a href="relations.html">RELATIONS</a>
-            <a href="profile.html">PROFILE</a>
-        </nav>
-
     </div>
+
+    <nav>
+        <a href="home.html" class="active">HOME</a>
+        <a href="personnel.html">PERSONNEL</a>
+        <a href="incidents.html">INCIDENT REPORTS</a>
+        <a href="archives.html">ARCHIVES</a>
+        <a href="journal.html">JOURNAL</a>
+        <a href="playlist.html">PLAYLIST</a>
+        <a href="relations.html">RELATIONS</a>
+        <a href="profile.html">PROFILE</a>
+    </nav>
 </header>
 
 <main class="container">
 
-    <!-- PERSONNEL PROFILE -->
+    <div class="page-label">
+        <div>SITE-66 / PERSONNEL DATABASE / HOME</div>
+        <div><span>● SYSTEM ONLINE</span></div>
+    </div>
 
-    <section class="profile">
+    <section class="hero">
 
-        <img
-            src="assets/mercer.jpg"
-            alt="Connor Redmen"
-            class="profile-image"
-        >
+        <div class="hero-main">
 
-        <div class="profile-info">
-
-            <div class="label">
-                PERSONNEL IDENTIFICATION
+            <div class="classification">
+                FOUNDATION PERSONNEL // IDENTIFICATION
             </div>
 
             <h1 class="codename">MERCER</h1>
 
-            <div class="real-name">
-                CONNOR REDMEN
+            <div class="real-name">CONNOR REDMEN</div>
+
+            <div class="assignment">
+                MASTER SERGEANT<br>
+                <strong>GENERAL SECURITY DEPARTMENT</strong><br>
+                ASSIGNED TO SCP SITE-66
             </div>
 
-            <p class="description">
-                Foundation Security personnel assigned to
-                Site-66. Former United States Marine with
-                documented exposure to anomalous activity.
-                Currently serving in General Security.
-            </p>
-
-            <div class="status">
-                ● ACTIVE // SITE-66
+            <div class="status-line">
+                <span class="status-dot"></span>
+                ACTIVE PERSONNEL
             </div>
 
         </div>
 
+        <div class="photo-panel">
+            <img
+                src="assets/mercer.jpg"
+                alt="Connor Redmen"
+                class="profile-image"
+            >
+            <div class="photo-caption">
+                PERSONNEL IDENTIFICATION // MERCER
+            </div>
+        </div>
+
     </section>
 
-    <!-- BASIC INFORMATION -->
-
-    <div class="section-title">
-        PERSONNEL INFORMATION
+    <div class="section-heading">
+        <h2>PERSONNEL INFORMATION</h2>
+        <span>RECORD 066-CR</span>
     </div>
 
     <section class="info-grid">
 
         <div class="info-card">
-            <div class="info-label">RANK</div>
-            <div class="info-value">MASTER SERGEANT</div>
+            <div class="info-label">FULL NAME</div>
+            <div class="info-value">Connor Redmen</div>
         </div>
 
         <div class="info-card">
-            <div class="info-label">DEPARTMENT</div>
-            <div class="info-value">GENSEC</div>
+            <div class="info-label">CODENAME</div>
+            <div class="info-value">Mercer</div>
         </div>
 
         <div class="info-card">
@@ -333,6 +524,16 @@ footer {
         <div class="info-card">
             <div class="info-label">BLOOD TYPE</div>
             <div class="info-value">B-</div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-label">RANK</div>
+            <div class="info-value">MASTER SERGEANT</div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-label">DEPARTMENT</div>
+            <div class="info-value">GENSEC</div>
         </div>
 
         <div class="info-card">
@@ -347,42 +548,88 @@ footer {
 
     </section>
 
-    <!-- DATABASE NAVIGATION -->
-
-    <div class="section-title">
-        DATABASE ACCESS
+    <div class="section-heading">
+        <h2>DATABASE ACCESS</h2>
+        <span>SELECT A RECORD TO CONTINUE</span>
     </div>
 
-    <section class="page-grid">
+    <section class="database-grid">
 
-        <a href="profile.html" class="page-button">
-            <h3>PERSONNEL PROFILE</h3>
-            <p>Personnel information and biography.</p>
+        <a href="profile.html" class="database-card">
+            <div class="card-top">
+                <span class="card-number">01 / PERSONNEL</span>
+                <span class="card-arrow">↗</span>
+            </div>
+            <div>
+                <h3>PERSONNEL PROFILE</h3>
+                <p>View Mercer's complete personnel file and biography.</p>
+            </div>
         </a>
 
-        <a href="relations.html" class="page-button">
-            <h3>RELATIONS</h3>
-            <p>Personnel relationships and connections.</p>
+        <a href="relations.html" class="database-card">
+            <div class="card-top">
+                <span class="card-number">02 / RELATIONS</span>
+                <span class="card-arrow">↗</span>
+            </div>
+            <div>
+                <h3>RELATIONS DATABASE</h3>
+                <p>Personnel connections, relationships, and affiliations.</p>
+            </div>
         </a>
 
-        <a href="incidents.html" class="page-button">
-            <h3>INCIDENT REPORTS</h3>
-            <p>Recorded incidents and warnings.</p>
+        <a href="incidents.html" class="database-card">
+            <div class="card-top">
+                <span class="card-number">03 / SECURITY</span>
+                <span class="card-arrow">↗</span>
+            </div>
+            <div>
+                <h3>INCIDENT REPORTS</h3>
+                <p>Documented incidents and security reports.</p>
+            </div>
         </a>
 
-        <a href="journal.html" class="page-button">
-            <h3>JOURNAL</h3>
-            <p>Personal journal entries.</p>
+        <a href="journal.html" class="database-card">
+            <div class="card-top">
+                <span class="card-number">04 / PERSONAL</span>
+                <span class="card-arrow">↗</span>
+            </div>
+            <div>
+                <h3>PERSONAL JOURNAL</h3>
+                <p>Private entries and archived personal thoughts.</p>
+            </div>
         </a>
 
-        <a href="playlist.html" class="page-button">
-            <h3>PLAYLIST</h3>
-            <p>Personnel audio archive.</p>
+        <a href="playlist.html" class="database-card">
+            <div class="card-top">
+                <span class="card-number">05 / AUDIO</span>
+                <span class="card-arrow">↗</span>
+            </div>
+            <div>
+                <h3>PERSONNEL PLAYLIST</h3>
+                <p>Audio archive associated with Connor Redmen.</p>
+            </div>
         </a>
 
-        <a href="archives.html" class="page-button">
-            <h3>ARCHIVES</h3>
-            <p>Archived and historical information.</p>
+        <a href="archives.html" class="database-card">
+            <div class="card-top">
+                <span class="card-number">06 / ARCHIVES</span>
+                <span class="card-arrow">↗</span>
+            </div>
+            <div>
+                <h3>FOUNDATION ARCHIVES</h3>
+                <p>Historical records and classified documents.</p>
+            </div>
+        </a>
+
+        <a href="personnel.html" class="database-card">
+            <div class="card-top">
+                <span class="card-number">07 / DIRECTORY</span>
+                <span class="card-arrow">↗</span>
+            </div>
+            <div>
+                <h3>PERSONNEL DIRECTORY</h3>
+                <p>Browse Foundation personnel records.</p>
+            </div>
         </a>
 
     </section>
@@ -390,9 +637,9 @@ footer {
 </main>
 
 <footer>
-    SITE-66 FOUNDATION DATABASE
-    <br><br>
-    UNAUTHORIZED ACCESS IS PROHIBITED.
+    <div>SITE-66 FOUNDATION DATABASE</div>
+    <div>PERSONNEL RECORD // MERCER</div>
+    <div>UNAUTHORIZED ACCESS PROHIBITED</div>
 </footer>
 
 </body>
