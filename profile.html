@@ -1,26 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>SITE-66 | Mercer</title>
 
 <style>
+* { box-sizing: border-box; }
 
-/* =========================================================
-   RESET
-========================================================= */
-
-* {
-    box-sizing: border-box;
-}
-
-html,
-body {
+html, body {
     margin: 0;
     padding: 0;
     min-height: 100%;
@@ -29,1836 +17,765 @@ body {
     font-family: "Courier New", monospace;
 }
 
-body {
-    overflow-x: hidden;
-}
-
-
-/* =========================================================
-   BACKGROUND
-========================================================= */
+body { overflow-x: hidden; }
 
 body::before {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
-
     pointer-events: none;
-
-    background:
-        linear-gradient(
-            rgba(0,0,0,0.15),
-            rgba(0,0,0,0.15)
-        ),
-        repeating-linear-gradient(
-            0deg,
-            rgba(255,255,255,0.025) 0px,
-            rgba(255,255,255,0.025) 1px,
-            transparent 1px,
-            transparent 4px
-        );
-
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.025) 0px,
+        rgba(255,255,255,0.025) 1px,
+        transparent 1px,
+        transparent 4px
+    );
     z-index: 999;
-
     opacity: 0.5;
-
 }
-
-
-/* =========================================================
-   HEADER
-========================================================= */
 
 header {
-
     width: 100%;
-
     background: #080b0f;
-
     border-bottom: 1px solid #1e3c59;
-
     padding: 18px 30px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     position: sticky;
-
     top: 0;
-
     z-index: 100;
-
 }
-
 
 .logo {
-
     color: #8ecbff;
-
     font-size: 20px;
-
     font-weight: bold;
-
     letter-spacing: 3px;
-
 }
-
 
 .logo span {
-
     color: #50677c;
-
     font-size: 11px;
-
     display: block;
-
     margin-top: 4px;
-
-    letter-spacing: 2px;
-
 }
-
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
 
 nav {
-
     display: flex;
-
     gap: 22px;
-
     flex-wrap: wrap;
-
     justify-content: flex-end;
-
 }
-
 
 nav a {
-
     color: #72889c;
-
     text-decoration: none;
-
     font-size: 11px;
-
     letter-spacing: 1px;
-
-    transition: 0.2s;
-
 }
 
-
-nav a:hover {
-
-    color: #71baff;
-
-}
-
-
-nav a.active {
-
-    color: #b9dcff;
-
-}
-
-
-/* =========================================================
-   MAIN
-========================================================= */
+nav a:hover, nav a.active { color: #b9dcff; }
 
 main {
-
     width: 100%;
-
     max-width: 1200px;
-
     margin: auto;
-
     padding: 40px 25px 80px;
-
 }
 
-
-/* =========================================================
-   TOP TITLE
-========================================================= */
-
-.page-title {
-
-    margin-bottom: 30px;
-
-}
-
+.page-title { margin-bottom: 30px; }
 
 .page-title .small {
-
     color: #4d6377;
-
     font-size: 11px;
-
     letter-spacing: 3px;
-
     margin-bottom: 10px;
-
 }
-
 
 .page-title h1 {
-
     margin: 0;
-
     font-size: 42px;
-
     letter-spacing: 7px;
-
     color: #e7f3ff;
-
 }
-
 
 .page-title .line {
-
     height: 1px;
-
     background: #1c3b58;
-
     margin-top: 18px;
-
 }
-
-
-/* =========================================================
-   PROFILE HEADER
-========================================================= */
 
 .profile-header {
-
     display: grid;
-
     grid-template-columns: 190px 1fr;
-
     gap: 30px;
-
     padding: 25px;
-
     background: #090d12;
-
     border: 1px solid #1b344b;
-
     margin-bottom: 25px;
-
 }
-
-
-/* =========================================================
-   PROFILE IMAGE
-========================================================= */
 
 .profile-image {
-
     width: 190px;
-
     height: 230px;
-
     border: 1px solid #315777;
-
     background: #05070a;
-
     overflow: hidden;
-
 }
-
 
 .profile-image img {
-
     width: 100%;
-
     height: 100%;
-
     object-fit: cover;
-
 }
-
-
-/* =========================================================
-   PROFILE MAIN INFO
-========================================================= */
 
 .profile-main {
-
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
 }
-
 
 .codename {
-
     color: #619ed1;
-
     font-size: 12px;
-
     letter-spacing: 4px;
-
     margin-bottom: 8px;
-
 }
-
 
 .profile-main h2 {
-
     margin: 0;
-
     color: white;
-
     font-size: 40px;
-
     letter-spacing: 4px;
-
 }
-
 
 .position {
-
     color: #7f94a8;
-
     margin-top: 10px;
-
     font-size: 13px;
-
     letter-spacing: 2px;
-
 }
-
 
 .status {
-
     margin-top: 20px;
-
     color: #6daee4;
-
     font-size: 12px;
-
     letter-spacing: 2px;
-
 }
-
-
-/* =========================================================
-   CONTROL BAR
-========================================================= */
 
 .control-bar {
-
     display: flex;
-
     gap: 10px;
-
     flex-wrap: wrap;
-
     margin-top: 25px;
-
 }
 
+button {
+    font-family: "Courier New", monospace;
+    cursor: pointer;
+}
 
 .control-bar button {
-
     padding: 12px 20px;
-
     background: #080d13;
-
     color: #a9d6f8;
-
     border: 1px solid #315777;
-
-    font-family: "Courier New", monospace;
-
     font-size: 11px;
-
     letter-spacing: 2px;
-
-    cursor: pointer;
-
-    transition: 0.2s;
-
 }
-
 
 .control-bar button:hover {
-
     background: #12558d;
-
     color: white;
-
-    box-shadow:
-        0 0 15px rgba(35,130,210,0.3);
-
 }
-
-
-/* =========================================================
-   INFO GRID
-========================================================= */
 
 .info-grid {
-
     display: grid;
-
     grid-template-columns: repeat(2, 1fr);
-
     gap: 15px;
-
     margin-bottom: 25px;
-
 }
-
 
 .info-box {
-
     background: #090d12;
-
     border: 1px solid #182e42;
-
     padding: 18px;
-
 }
-
 
 .info-label {
-
     color: #4f687d;
-
     font-size: 10px;
-
     letter-spacing: 2px;
-
     margin-bottom: 7px;
-
 }
-
 
 .info-value {
-
     color: #d4e5f2;
-
     font-size: 13px;
-
 }
-
-
-/* =========================================================
-   SECTION
-========================================================= */
 
 .section {
-
     background: #090d12;
-
     border: 1px solid #182e42;
-
     padding: 25px;
-
     margin-bottom: 25px;
-
 }
-
 
 .section-title {
-
     color: #7bb9e8;
-
     font-size: 13px;
-
     letter-spacing: 3px;
-
     padding-bottom: 12px;
-
     margin-bottom: 20px;
-
     border-bottom: 1px solid #18334b;
-
 }
-
-
-/* =========================================================
-   SUMMARY
-========================================================= */
 
 .summary {
-
     color: #9eafbd;
-
     line-height: 1.8;
-
     font-size: 13px;
-
 }
-
-
-/* =========================================================
-   SERVICE HISTORY
-========================================================= */
 
 .service-item {
-
     border-left: 2px solid #28577e;
-
     padding: 10px 15px;
-
     margin-bottom: 15px;
-
     background: rgba(20,40,60,0.15);
-
 }
-
 
 .service-rank {
-
     color: #b5dcfa;
-
     font-size: 13px;
-
     font-weight: bold;
-
 }
-
 
 .service-date {
-
     color: #50687c;
-
     font-size: 10px;
-
     margin-top: 4px;
-
 }
-
 
 .service-description {
-
     color: #8799a8;
-
     font-size: 11px;
-
     margin-top: 7px;
-
 }
-
-
-/* =========================================================
-   STORY
-========================================================= */
 
 .story {
-
     white-space: pre-line;
-
     color: #aab8c4;
-
     line-height: 1.8;
-
     font-size: 13px;
-
 }
 
-
-/* =========================================================
-   BLOOD / DOB DISPLAY
-========================================================= */
-
-.highlight {
-
-    color: #8fcaff;
-
-}
-
-
-/* =========================================================
-   MODAL BACKGROUND
-========================================================= */
+.highlight { color: #8fcaff; }
 
 .modal {
-
     display: none;
-
     position: fixed;
-
     inset: 0;
-
     background: rgba(0,0,0,0.82);
-
     z-index: 500;
-
     align-items: center;
-
     justify-content: center;
-
     padding: 20px;
-
 }
 
-
-.modal.active {
-
-    display: flex;
-
-}
-
-
-/* =========================================================
-   MODAL BOX
-========================================================= */
+.modal.active { display: flex; }
 
 .modal-box {
-
     width: 100%;
-
     max-width: 650px;
-
     max-height: 90vh;
-
     overflow-y: auto;
-
     background: #080c11;
-
     border: 1px solid #315777;
-
-    box-shadow:
-        0 0 40px rgba(0,0,0,0.8);
-
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
     padding: 25px;
-
 }
-
 
 .modal-title {
-
     color: #a9d8fa;
-
     font-size: 16px;
-
     letter-spacing: 3px;
-
     margin-bottom: 20px;
-
 }
-
 
 .modal-subtitle {
-
     color: #60798d;
-
     font-size: 11px;
-
     margin-bottom: 20px;
-
 }
 
-
-/* =========================================================
-   FORM
-========================================================= */
-
-.form-group {
-
-    margin-bottom: 16px;
-
-}
-
+.form-group { margin-bottom: 16px; }
 
 .form-group label {
-
     display: block;
-
     color: #60798d;
-
     font-size: 10px;
-
     letter-spacing: 2px;
-
     margin-bottom: 7px;
-
 }
-
 
 .form-group input,
 .form-group textarea,
 .form-group select {
-
     width: 100%;
-
     background: #05080c;
-
     border: 1px solid #233f57;
-
     color: #dceaf5;
-
     padding: 11px;
-
     font-family: "Courier New", monospace;
-
     font-size: 12px;
-
     outline: none;
-
 }
-
 
 .form-group textarea {
-
     min-height: 110px;
-
     resize: vertical;
-
 }
-
 
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-
     border-color: #4388bb;
-
 }
-
-
-/* =========================================================
-   MODAL BUTTONS
-========================================================= */
 
 .modal-buttons {
-
     display: flex;
-
     gap: 10px;
-
     margin-top: 20px;
-
 }
-
 
 .modal-buttons button {
-
     padding: 11px 18px;
-
     background: #0a1118;
-
     color: #9fd1f4;
-
     border: 1px solid #315777;
-
-    font-family: "Courier New", monospace;
-
     font-size: 11px;
-
     letter-spacing: 1px;
-
-    cursor: pointer;
-
 }
-
 
 .modal-buttons button:hover {
-
     background: #155984;
-
     color: white;
-
 }
-
 
 .modal-buttons .cancel {
-
     color: #718293;
-
     border-color: #273746;
-
 }
-
-
-/* =========================================================
-   PASSWORD
-========================================================= */
 
 .password-error {
-
     color: #5ba8e8;
-
     font-size: 11px;
-
     margin-top: 10px;
-
     display: none;
-
 }
-
-
-/* =========================================================
-   RANK MENU
-========================================================= */
 
 .rank-current {
-
     padding: 12px;
-
     margin-bottom: 18px;
-
     background: #05080c;
-
     border: 1px solid #203b52;
-
     color: #7ea8c7;
-
     font-size: 11px;
-
     letter-spacing: 2px;
-
 }
-
 
 .rank-grid {
-
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
     gap: 10px;
-
 }
-
 
 .rank-option {
-
     padding: 14px 8px;
-
     background: #080d13;
-
     color: #9bc9e9;
-
     border: 1px solid #26455e;
-
-    font-family: "Courier New", monospace;
-
     font-size: 12px;
-
     font-weight: bold;
-
     letter-spacing: 2px;
-
-    cursor: pointer;
-
-    transition: 0.15s;
-
 }
-
 
 .rank-option:hover {
-
     background: #12537f;
-
     border-color: #5ca9dd;
-
     color: white;
-
 }
-
 
 .rank-option.current {
-
     border-color: #69b9ee;
-
     background: #102c40;
-
     color: #d9f1ff;
-
 }
-
 
 .rank-message {
-
     margin-top: 15px;
-
     color: #72b9e9;
-
     font-size: 11px;
-
     min-height: 16px;
-
 }
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
 
 footer {
-
     text-align: center;
-
     color: #344a5c;
-
     font-size: 10px;
-
     letter-spacing: 2px;
-
     padding: 30px;
-
 }
 
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
 @media (max-width: 800px) {
-
     header {
-
         flex-direction: column;
-
         align-items: flex-start;
-
         gap: 15px;
-
     }
 
     nav {
-
         justify-content: flex-start;
-
         gap: 14px;
-
     }
 
     .profile-header {
-
         grid-template-columns: 1fr;
-
     }
 
     .profile-image {
-
         width: 160px;
-
         height: 200px;
-
     }
 
     .info-grid {
-
         grid-template-columns: 1fr;
-
     }
 
     .rank-grid {
-
         grid-template-columns: repeat(2, 1fr);
-
     }
-
 }
-
 </style>
-
 </head>
-
 
 <body>
 
-
-<!-- =========================================================
-     HEADER
-========================================================= -->
-
 <header>
-
     <div class="logo">
-
         SITE-66
-
         <span>FOUNDATION DATABASE</span>
-
     </div>
 
-
     <nav>
-
         <a href="home.html">HOME</a>
-
         <a href="personnel.html">PERSONNEL</a>
-
         <a href="records.html">RECORDS</a>
-
         <a href="archives.html">ARCHIVES</a>
-
         <a href="journal.html">JOURNAL</a>
-
         <a href="playlist.html">PLAYLIST</a>
-
         <a href="relations.html">RELATIONS</a>
-
         <a href="profile.html" class="active">PROFILE</a>
-
     </nav>
-
 </header>
-
-
-<!-- =========================================================
-     MAIN
-========================================================= -->
 
 <main>
 
-
     <div class="page-title">
-
-        <div class="small">
-            FOUNDATION // PERSONNEL FILE
-        </div>
-
-        <h1>
-            PERSONNEL PROFILE
-        </h1>
-
+        <div class="small">FOUNDATION // PERSONNEL FILE</div>
+        <h1>PERSONNEL PROFILE</h1>
         <div class="line"></div>
-
     </div>
-
-
-    <!-- =====================================================
-         PROFILE HEADER
-    ====================================================== -->
 
     <section class="profile-header">
 
-
         <div class="profile-image">
-
-            <img
-                src="mercer.jpg"
-                alt="Mercer"
-                onerror="this.style.display='none';"
-            >
-
+            <img src="mercer.png" alt="Mercer">
         </div>
 
-
         <div class="profile-main">
+            <div class="codename" id="displayCodename">MERCER</div>
+            <h2 id="displayName">CONNOR REDMEN</h2>
 
-            <div
-                class="codename"
-                id="displayCodename"
-            >
-                MERCER
-            </div>
-
-
-            <h2 id="displayName">
-                CONNOR REDMEN
-            </h2>
-
-
-            <div
-                class="position"
-                id="displayPosition"
-            >
+            <div class="position" id="displayPosition">
                 GENERAL SECURITY // GENSEC
             </div>
 
-
-            <div
-                class="status"
-                id="displayStatus"
-            >
+            <div class="status" id="displayStatus">
                 ● ACTIVE PERSONNEL
             </div>
 
-
             <div class="control-bar">
-
-                <button
-                    onclick="openRankPassword()"
-                >
-                    CHANGE RANK
-                </button>
-
-
-                <button
-                    onclick="openPassword()"
-                >
-                    EDIT PROFILE
-                </button>
-
+                <button onclick="openRankPassword()">CHANGE RANK</button>
+                <button onclick="openPassword()">EDIT PROFILE</button>
             </div>
-
         </div>
 
     </section>
 
-
-    <!-- =====================================================
-         BASIC INFORMATION
-    ====================================================== -->
-
     <section class="section">
-
-        <div class="section-title">
-            BASIC INFORMATION
-        </div>
-
+        <div class="section-title">BASIC INFORMATION</div>
 
         <div class="info-grid">
-
-
             <div class="info-box">
-
-                <div class="info-label">
-                    FULL NAME
-                </div>
-
-                <div
-                    class="info-value"
-                    id="infoName"
-                >
-                    CONNOR REDMEN
-                </div>
-
+                <div class="info-label">FULL NAME</div>
+                <div class="info-value" id="infoName">CONNOR REDMEN</div>
             </div>
 
-
             <div class="info-box">
-
-                <div class="info-label">
-                    CODENAME
-                </div>
-
-                <div
-                    class="info-value"
-                    id="infoCodename"
-                >
-                    MERCER
-                </div>
-
+                <div class="info-label">CODENAME</div>
+                <div class="info-value" id="infoCodename">MERCER</div>
             </div>
 
-
             <div class="info-box">
-
-                <div class="info-label">
-                    RANK
-                </div>
-
-                <div
-                    class="info-value highlight"
-                    id="infoRank"
-                >
-                    MSGT
-                </div>
-
+                <div class="info-label">RANK</div>
+                <div class="info-value highlight" id="infoRank">MSGT</div>
             </div>
 
-
             <div class="info-box">
-
-                <div class="info-label">
-                    DATE OF BIRTH
-                </div>
-
-                <div
-                    class="info-value"
-                    id="infoDOB"
-                >
-                    UNKNOWN
-                </div>
-
+                <div class="info-label">DATE OF BIRTH</div>
+                <div class="info-value" id="infoDOB">UNKNOWN</div>
             </div>
 
-
             <div class="info-box">
-
-                <div class="info-label">
-                    BLOOD TYPE
-                </div>
-
-                <div
-                    class="info-value"
-                    id="infoBlood"
-                >
-                    UNKNOWN
-                </div>
-
+                <div class="info-label">BLOOD TYPE</div>
+                <div class="info-value" id="infoBlood">UNKNOWN</div>
             </div>
 
-
             <div class="info-box">
-
-                <div class="info-label">
-                    OCCUPATION
-                </div>
-
-                <div
-                    class="info-value"
-                    id="infoOccupation"
-                >
-                    GENERAL SECURITY
-                </div>
-
+                <div class="info-label">OCCUPATION</div>
+                <div class="info-value" id="infoOccupation">GENERAL SECURITY</div>
             </div>
 
-
             <div class="info-box">
-
-                <div class="info-label">
-                    BRANCH
-                </div>
-
-                <div
-                    class="info-value"
-                    id="infoBranch"
-                >
-                    GENSEC
-                </div>
-
+                <div class="info-label">BRANCH</div>
+                <div class="info-value" id="infoBranch">GENSEC</div>
             </div>
 
-
             <div class="info-box">
-
-                <div class="info-label">
-                    ORIGIN
-                </div>
-
-                <div
-                    class="info-value"
-                    id="infoOrigin"
-                >
-                    FOND DU LAC, WISCONSIN
-                </div>
-
+                <div class="info-label">ORIGIN</div>
+                <div class="info-value" id="infoOrigin">FOND DU LAC, WISCONSIN</div>
             </div>
 
-
             <div class="info-box">
-
-                <div class="info-label">
-                    STATUS
-                </div>
-
-                <div
-                    class="info-value"
-                    id="infoStatus"
-                >
-                    ACTIVE
-                </div>
-
+                <div class="info-label">STATUS</div>
+                <div class="info-value" id="infoStatus">ACTIVE</div>
             </div>
-
         </div>
-
     </section>
 
-
-    <!-- =====================================================
-         SUMMARY
-    ====================================================== -->
-
     <section class="section">
-
-        <div class="section-title">
-            PERSONNEL SUMMARY
-        </div>
-
-
-        <div
-            class="summary"
-            id="displaySummary"
-        >
-
+        <div class="section-title">PERSONNEL SUMMARY</div>
+        <div class="summary" id="displaySummary">
             Personnel summary unavailable.
-
         </div>
-
     </section>
 
-
-    <!-- =====================================================
-         SERVICE HISTORY
-    ====================================================== -->
-
     <section class="section">
-
-        <div class="section-title">
-            SERVICE HISTORY
-        </div>
-
-
+        <div class="section-title">SERVICE HISTORY</div>
         <div id="displayServiceHistory">
-
             <div class="service-item">
-
-                <div class="service-rank">
-                    CURRENT ASSIGNMENT
-                </div>
-
-                <div class="service-date">
-                    SITE-66
-                </div>
-
+                <div class="service-rank">CURRENT ASSIGNMENT</div>
+                <div class="service-date">SITE-66</div>
                 <div class="service-description">
                     General Security personnel.
                 </div>
-
             </div>
-
         </div>
-
     </section>
 
-
-    <!-- =====================================================
-         ADDITIONAL INFORMATION
-    ====================================================== -->
-
     <section class="section">
-
-        <div class="section-title">
-            PERSONNEL RECORD
-        </div>
-
+        <div class="section-title">PERSONNEL RECORD</div>
 
         <div class="info-grid">
-
-
             <div class="info-box">
-
-                <div class="info-label">
-                    BLOOD TYPE
-                </div>
-
-                <div
-                    class="info-value highlight"
-                    id="displayBlood"
-                >
-                    UNKNOWN
-                </div>
-
+                <div class="info-label">BLOOD TYPE</div>
+                <div class="info-value highlight" id="displayBlood">UNKNOWN</div>
             </div>
 
-
             <div class="info-box">
-
-                <div class="info-label">
-                    DATE OF BIRTH
-                </div>
-
-                <div
-                    class="info-value"
-                    id="displayDOB"
-                >
-                    UNKNOWN
-                </div>
-
+                <div class="info-label">DATE OF BIRTH</div>
+                <div class="info-value" id="displayDOB">UNKNOWN</div>
             </div>
 
-
             <div class="info-box">
-
-                <div class="info-label">
-                    SERVICE
-                </div>
-
-                <div
-                    class="info-value"
-                    id="displayService"
-                >
-                    UNKNOWN
-                </div>
-
+                <div class="info-label">SERVICE</div>
+                <div class="info-value" id="displayService">UNKNOWN</div>
             </div>
-
         </div>
-
     </section>
-
-
-    <!-- =====================================================
-         BACKGROUND
-    ====================================================== -->
 
     <section class="section">
-
-        <div class="section-title">
-            PERSONNEL HISTORY
-        </div>
-
-
-        <div
-            class="story"
-            id="displayStory"
-        >
-
+        <div class="section-title">PERSONNEL HISTORY</div>
+        <div class="story" id="displayStory">
             Personnel history unavailable.
-
         </div>
-
     </section>
-
 
 </main>
 
-
 <footer>
-
-    SITE-66 FOUNDATION DATABASE //
-    AUTHORIZED PERSONNEL ONLY
-
+    SITE-66 FOUNDATION DATABASE // AUTHORIZED PERSONNEL ONLY
 </footer>
 
+<!-- PASSWORD MODAL -->
 
-<!-- =========================================================
-     PASSWORD MODAL - EDIT PROFILE
-========================================================= -->
-
-<div
-    class="modal"
-    id="passwordModal"
->
-
+<div class="modal" id="passwordModal">
     <div class="modal-box">
-
-        <div class="modal-title">
-            SECURITY VERIFICATION
-        </div>
-
+        <div class="modal-title">SECURITY VERIFICATION</div>
 
         <div class="modal-subtitle">
-
-            ENTER PERSONNEL AUTHORIZATION CODE
-            TO EDIT THIS FILE.
-
+            ENTER PERSONNEL AUTHORIZATION CODE TO EDIT THIS FILE.
         </div>
-
 
         <div class="form-group">
-
-            <label>
-                AUTHORIZATION CODE
-            </label>
-
-            <input
-                type="password"
-                id="passwordInput"
-                autocomplete="off"
-            >
-
+            <label>AUTHORIZATION CODE</label>
+            <input type="password" id="passwordInput" autocomplete="off">
         </div>
 
-
-        <div
-            class="password-error"
-            id="passwordError"
-        >
+        <div class="password-error" id="passwordError">
             INVALID AUTHORIZATION CODE.
         </div>
 
-
         <div class="modal-buttons">
-
-            <button
-                onclick="checkPassword()"
-            >
-                VERIFY
-            </button>
-
-            <button
-                class="cancel"
-                onclick="closePassword()"
-            >
-                CANCEL
-            </button>
-
+            <button onclick="checkPassword()">VERIFY</button>
+            <button class="cancel" onclick="closePassword()">CANCEL</button>
         </div>
-
     </div>
-
 </div>
 
+<!-- EDIT PROFILE MODAL -->
 
-<!-- =========================================================
-     EDIT PROFILE MODAL
-========================================================= -->
-
-<div
-    class="modal"
-    id="editModal"
->
-
+<div class="modal" id="editModal">
     <div class="modal-box">
-
-        <div class="modal-title">
-            EDIT PERSONNEL FILE
-        </div>
-
-
+        <div class="modal-title">EDIT PERSONNEL FILE</div>
         <div class="modal-subtitle">
             MODIFY INFORMATION STORED IN THE SITE-66 DATABASE.
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                FULL NAME
-            </label>
-
-            <input
-                id="editName"
-                type="text"
-            >
-
+            <label>FULL NAME</label>
+            <input id="editName" type="text">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                CODENAME
-            </label>
-
-            <input
-                id="editCodename"
-                type="text"
-            >
-
+            <label>CODENAME</label>
+            <input id="editCodename" type="text">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                DATE OF BIRTH
-            </label>
-
-            <input
-                id="editDOB"
-                type="text"
-            >
-
+            <label>DATE OF BIRTH</label>
+            <input id="editDOB" type="text">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                BLOOD TYPE
-            </label>
-
-            <input
-                id="editBlood"
-                type="text"
-            >
-
+            <label>BLOOD TYPE</label>
+            <input id="editBlood" type="text">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                OCCUPATION
-            </label>
-
-            <input
-                id="editOccupation"
-                type="text"
-            >
-
+            <label>OCCUPATION</label>
+            <input id="editOccupation" type="text">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                BRANCH
-            </label>
-
-            <input
-                id="editBranch"
-                type="text"
-            >
-
+            <label>BRANCH</label>
+            <input id="editBranch" type="text">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                STATUS
-            </label>
-
-            <input
-                id="editStatus"
-                type="text"
-            >
-
+            <label>STATUS</label>
+            <input id="editStatus" type="text">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                ORIGIN
-            </label>
-
-            <input
-                id="editOrigin"
-                type="text"
-            >
-
+            <label>ORIGIN</label>
+            <input id="editOrigin" type="text">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                SERVICE
-            </label>
-
-            <input
-                id="editService"
-                type="text"
-            >
-
+            <label>SERVICE</label>
+            <input id="editService" type="text">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                SUMMARY
-            </label>
-
-            <textarea
-                id="editSummary"
-            ></textarea>
-
+            <label>SUMMARY</label>
+            <textarea id="editSummary"></textarea>
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                SERVICE HISTORY
-            </label>
-
-            <textarea
-                id="editServiceHistory"
-                placeholder="Example:
-
-MSGT // SITE-66
-2026
-Promoted to Master Sergeant.
-
-SGT // SITE-66
-2026
-Assigned to General Security."
-            ></textarea>
-
+            <label>SERVICE HISTORY</label>
+            <textarea id="editServiceHistory" placeholder="MSGT // SITE-66&#10;2026&#10;Promoted to Master Sergeant."></textarea>
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                PERSONNEL HISTORY
-            </label>
-
-            <textarea
-                id="editStory"
-            ></textarea>
-
+            <label>PERSONNEL HISTORY</label>
+            <textarea id="editStory"></textarea>
         </div>
 
-
-        <div
-            class="rank-message"
-            id="editMessage"
-        ></div>
-
+        <div class="rank-message" id="editMessage"></div>
 
         <div class="modal-buttons">
-
-            <button
-                onclick="saveProfile()"
-            >
-                SAVE CHANGES
-            </button>
-
-            <button
-                class="cancel"
-                onclick="closeEdit()"
-            >
-                CANCEL
-            </button>
-
+            <button onclick="saveProfile()">SAVE CHANGES</button>
+            <button class="cancel" onclick="closeEdit()">CANCEL</button>
         </div>
-
     </div>
-
 </div>
 
+<!-- RANK PASSWORD MODAL -->
 
-<!-- =========================================================
-     PASSWORD MODAL - CHANGE RANK
-========================================================= -->
-
-<div
-    class="modal"
-    id="rankPasswordModal"
->
-
+<div class="modal" id="rankPasswordModal">
     <div class="modal-box">
-
-        <div class="modal-title">
-            RANK AUTHORIZATION
-        </div>
-
+        <div class="modal-title">RANK AUTHORIZATION</div>
 
         <div class="modal-subtitle">
-
-            ENTER PERSONNEL AUTHORIZATION CODE
-            TO MODIFY CURRENT RANK.
-
+            ENTER PERSONNEL AUTHORIZATION CODE TO MODIFY CURRENT RANK.
         </div>
-
 
         <div class="form-group">
-
-            <label>
-                AUTHORIZATION CODE
-            </label>
-
-            <input
-                type="password"
-                id="rankPasswordInput"
-                autocomplete="off"
-            >
-
+            <label>AUTHORIZATION CODE</label>
+            <input type="password" id="rankPasswordInput" autocomplete="off">
         </div>
 
-
-        <div
-            class="password-error"
-            id="rankPasswordError"
-        >
+        <div class="password-error" id="rankPasswordError">
             INVALID AUTHORIZATION CODE.
         </div>
 
-
         <div class="modal-buttons">
-
-            <button
-                onclick="checkRankPassword()"
-            >
-                VERIFY
-            </button>
-
-            <button
-                class="cancel"
-                onclick="closeRankPassword()"
-            >
-                CANCEL
-            </button>
-
+            <button onclick="checkRankPassword()">VERIFY</button>
+            <button class="cancel" onclick="closeRankPassword()">CANCEL</button>
         </div>
-
     </div>
-
 </div>
 
+<!-- RANK SELECTION MODAL -->
 
-<!-- =========================================================
-     RANK SELECTION MODAL
-========================================================= -->
-
-<div
-    class="modal"
-    id="rankModal"
->
-
+<div class="modal" id="rankModal">
     <div class="modal-box">
-
-        <div class="modal-title">
-            CHANGE PERSONNEL RANK
-        </div>
-
+        <div class="modal-title">CHANGE PERSONNEL RANK</div>
 
         <div class="modal-subtitle">
-
-            SELECT THE NEW RANK FOR
-            CONNOR REDMEN // MERCER.
-
+            SELECT THE NEW RANK FOR CONNOR REDMEN // MERCER.
         </div>
 
-
-        <div
-            class="rank-current"
-            id="currentRank"
-        >
-            CURRENT RANK: MSGT
-        </div>
-
-
-        <div
-            class="rank-grid"
-            id="rankGrid"
-        ></div>
-
-
-        <div
-            class="rank-message"
-            id="rankMessage"
-        ></div>
-
+        <div class="rank-current" id="currentRank">CURRENT RANK: MSGT</div>
+        <div class="rank-grid" id="rankGrid"></div>
+        <div class="rank-message" id="rankMessage"></div>
 
         <div class="modal-buttons">
-
-            <button
-                class="cancel"
-                onclick="closeRankModal()"
-            >
-                CLOSE
-            </button>
-
+            <button class="cancel" onclick="closeRankModal()">CLOSE</button>
         </div>
-
     </div>
-
 </div>
 
-
-<!-- =========================================================
-     FIREBASE
-========================================================= -->
+<!-- FIREBASE -->
 
 <script type="module">
 
 import {
     initializeApp
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
-
 
 import {
     getFirestore,
@@ -1867,1223 +784,343 @@ import {
     onSnapshot
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
-
-/* =========================================================
-   FIREBASE CONFIG
-========================================================= */
-
 const firebaseConfig = {
-
     apiKey: "YOUR_FIREBASE_API_KEY",
-
-    authDomain:
-        "site-66-database.firebaseapp.com",
-
-    projectId:
-        "site-66-database",
-
-    storageBucket:
-        "site-66-database.firebasestorage.app",
-
-    messagingSenderId:
-        "447627858856",
-
-    appId:
-        "1:447627858856:web:5c0054d7ebca897939039d",
-
-    measurementId:
-        "G-ZNKTWYZXY8"
-
+    authDomain: "site-66-database.firebaseapp.com",
+    projectId: "site-66-database",
+    storageBucket: "site-66-database.firebasestorage.app",
+    messagingSenderId: "447627858856",
+    appId: "1:447627858856:web:5c0054d7ebca897939039d",
+    measurementId: "G-ZNKTWYZXY8"
 };
 
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const profileRef = doc(db, "profiles", "mercer");
 
-const app =
-    initializeApp(firebaseConfig);
-
-
-const db =
-    getFirestore(app);
-
-
-const profileRef =
-    doc(db, "profiles", "mercer");
-
-
-/* =========================================================
-   PASSWORD
-========================================================= */
-
-const EDIT_PASSWORD =
-    "Mercer66";
-
-
-const RANK_PASSWORD =
-    "Mercer66";
-
-
-/* =========================================================
-   RANK LIST
-========================================================= */
+const EDIT_PASSWORD = "Mercer66";
+const RANK_PASSWORD = "Mercer66";
 
 const RANKS = [
-
-    "PVT",
-    "PV2",
-    "PFC",
-    "LCPL",
-    "CPL",
-    "SGT",
-    "SSGT",
-    "SFC",
-    "MSGT",
-    "SGM",
-    "WO",
-    "2LT",
-    "1LT",
-    "XO",
-    "CPT"
-
+    "PVT", "PV2", "PFC", "LCPL", "CPL",
+    "SGT", "SSGT", "SFC", "MSGT", "SGM",
+    "WO", "2LT", "1LT", "XO", "CPT"
 ];
 
-
-/* =========================================================
-   DEFAULT PROFILE
-========================================================= */
-
 const defaultProfile = {
-
-    name:
-        "Connor Redmen",
-
-    codename:
-        "Mercer",
-
-    rank:
-        "MSGT",
-
-    dob:
-        "UNKNOWN",
-
-    blood:
-        "UNKNOWN",
-
-    occupation:
-        "General Security",
-
-    branch:
-        "GENSEC",
-
-    status:
-        "ACTIVE",
-
-    origin:
-        "Fond du Lac, Wisconsin",
-
-    service:
-        "SITE-66 // GENERAL SECURITY",
-
-    summary:
-        "Personnel summary unavailable.",
-
-    serviceHistory:
-        "",
-
-    story:
-        "Personnel history unavailable."
-
+    name: "Connor Redmen",
+    codename: "Mercer",
+    rank: "MSGT",
+    dob: "UNKNOWN",
+    blood: "UNKNOWN",
+    occupation: "General Security",
+    branch: "GENSEC",
+    status: "ACTIVE",
+    origin: "Fond du Lac, Wisconsin",
+    service: "SITE-66 // GENERAL SECURITY",
+    summary: "Personnel summary unavailable.",
+    serviceHistory: "",
+    story: "Personnel history unavailable."
 };
-
-
-/* =========================================================
-   DISPLAY PROFILE
-========================================================= */
 
 function displayProfile(data) {
 
     const p = {
-
         ...defaultProfile,
-
         ...data
-
     };
 
-
-    /* -----------------------------------------------------
-       HEADER
-    ----------------------------------------------------- */
-
-    document.getElementById(
-        "displayCodename"
-    ).textContent =
-        p.codename.toUpperCase();
-
-
-    document.getElementById(
-        "displayName"
-    ).textContent =
-        p.name.toUpperCase();
-
-
-    document.getElementById(
-        "displayPosition"
-    ).textContent =
+    document.getElementById("displayCodename").textContent = p.codename.toUpperCase();
+    document.getElementById("displayName").textContent = p.name.toUpperCase();
+    document.getElementById("displayPosition").textContent =
         `${p.occupation.toUpperCase()} // ${p.branch.toUpperCase()}`;
-
-
-    document.getElementById(
-        "displayStatus"
-    ).textContent =
+    document.getElementById("displayStatus").textContent =
         `● ${p.status.toUpperCase()} PERSONNEL`;
 
+    document.getElementById("infoName").textContent = p.name.toUpperCase();
+    document.getElementById("infoCodename").textContent = p.codename.toUpperCase();
+    document.getElementById("infoRank").textContent = (p.rank || "MSGT").toUpperCase();
+    document.getElementById("infoDOB").textContent = p.dob.toUpperCase();
+    document.getElementById("infoBlood").textContent = p.blood.toUpperCase();
+    document.getElementById("infoOccupation").textContent = p.occupation.toUpperCase();
+    document.getElementById("infoBranch").textContent = p.branch.toUpperCase();
+    document.getElementById("infoOrigin").textContent = p.origin.toUpperCase();
+    document.getElementById("infoStatus").textContent = p.status.toUpperCase();
 
-    /* -----------------------------------------------------
-       BASIC INFO
-    ----------------------------------------------------- */
+    document.getElementById("displaySummary").textContent = p.summary;
+    document.getElementById("displayBlood").textContent = p.blood.toUpperCase();
+    document.getElementById("displayDOB").textContent = p.dob.toUpperCase();
+    document.getElementById("displayService").textContent = p.service.toUpperCase();
+    document.getElementById("displayStory").textContent = p.story;
 
-    document.getElementById(
-        "infoName"
-    ).textContent =
-        p.name.toUpperCase();
-
-
-    document.getElementById(
-        "infoCodename"
-    ).textContent =
-        p.codename.toUpperCase();
-
-
-    document.getElementById(
-        "infoRank"
-    ).textContent =
-        (p.rank || "MSGT").toUpperCase();
-
-
-    document.getElementById(
-        "infoDOB"
-    ).textContent =
-        p.dob.toUpperCase();
-
-
-    document.getElementById(
-        "infoBlood"
-    ).textContent =
-        p.blood.toUpperCase();
-
-
-    document.getElementById(
-        "infoOccupation"
-    ).textContent =
-        p.occupation.toUpperCase();
-
-
-    document.getElementById(
-        "infoBranch"
-    ).textContent =
-        p.branch.toUpperCase();
-
-
-    document.getElementById(
-        "infoOrigin"
-    ).textContent =
-        p.origin.toUpperCase();
-
-
-    document.getElementById(
-        "infoStatus"
-    ).textContent =
-        p.status.toUpperCase();
-
-
-    /* -----------------------------------------------------
-       OTHER DISPLAY FIELDS
-    ----------------------------------------------------- */
-
-    document.getElementById(
-        "displaySummary"
-    ).textContent =
-        p.summary;
-
-
-    document.getElementById(
-        "displayBlood"
-    ).textContent =
-        p.blood.toUpperCase();
-
-
-    document.getElementById(
-        "displayDOB"
-    ).textContent =
-        p.dob.toUpperCase();
-
-
-    document.getElementById(
-        "displayService"
-    ).textContent =
-        p.service.toUpperCase();
-
-
-    document.getElementById(
-        "displayStory"
-    ).textContent =
-        p.story;
-
-
-    /* -----------------------------------------------------
-       RANK MODAL
-    ----------------------------------------------------- */
-
-    document.getElementById(
-        "currentRank"
-    ).textContent =
+    document.getElementById("currentRank").textContent =
         `CURRENT RANK: ${(p.rank || "MSGT").toUpperCase()}`;
 
-
-    buildRankMenu(
-        p.rank || "MSGT"
-    );
-
-
-    /* -----------------------------------------------------
-       SERVICE HISTORY
-    ----------------------------------------------------- */
-
-    buildServiceHistory(
-        p.serviceHistory
-    );
-
+    buildRankMenu(p.rank || "MSGT");
+    buildServiceHistory(p.serviceHistory);
 }
-
-
-/* =========================================================
-   SERVICE HISTORY BUILDER
-========================================================= */
 
 function buildServiceHistory(history) {
 
-    const container =
-        document.getElementById(
-            "displayServiceHistory"
-        );
-
-
+    const container = document.getElementById("displayServiceHistory");
     container.innerHTML = "";
 
-
     if (!history || !history.trim()) {
-
         container.innerHTML = `
-
             <div class="service-item">
-
-                <div class="service-rank">
-                    CURRENT ASSIGNMENT
-                </div>
-
-                <div class="service-date">
-                    SITE-66
-                </div>
-
-                <div class="service-description">
-                    General Security personnel.
-                </div>
-
+                <div class="service-rank">CURRENT ASSIGNMENT</div>
+                <div class="service-date">SITE-66</div>
+                <div class="service-description">General Security personnel.</div>
             </div>
-
         `;
-
         return;
-
     }
 
-
-    const entries =
-        history
-            .split("\n\n")
-            .map(x => x.trim())
-            .filter(Boolean);
-
+    const entries = history.split("\n\n").map(x => x.trim()).filter(Boolean);
 
     entries.forEach(entry => {
 
-        const lines =
-            entry
-                .split("\n")
-                .map(x => x.trim())
-                .filter(Boolean);
+        const lines = entry.split("\n").map(x => x.trim()).filter(Boolean);
+        const rank = lines[0] || "UNKNOWN";
+        const date = lines[1] || "";
+        const description = lines.slice(2).join(" ");
 
-
-        const rank =
-            lines[0] || "UNKNOWN";
-
-
-        const date =
-            lines[1] || "";
-
-
-        const description =
-            lines.slice(2).join(" ") ||
-            "";
-
-
-        const div =
-            document.createElement("div");
-
-
-        div.className =
-            "service-item";
-
+        const div = document.createElement("div");
+        div.className = "service-item";
 
         div.innerHTML = `
-
-            <div class="service-rank">
-                ${escapeHTML(rank)}
-            </div>
-
-            <div class="service-date">
-                ${escapeHTML(date)}
-            </div>
-
-            <div class="service-description">
-                ${escapeHTML(description)}
-            </div>
-
+            <div class="service-rank">${escapeHTML(rank)}</div>
+            <div class="service-date">${escapeHTML(date)}</div>
+            <div class="service-description">${escapeHTML(description)}</div>
         `;
 
-
         container.appendChild(div);
-
     });
-
 }
-
-
-/* =========================================================
-   RANK MENU
-========================================================= */
 
 function buildRankMenu(currentRank) {
 
-    const grid =
-        document.getElementById(
-            "rankGrid"
-        );
-
-
+    const grid = document.getElementById("rankGrid");
     grid.innerHTML = "";
-
 
     RANKS.forEach(rank => {
 
-        const button =
-            document.createElement("button");
+        const button = document.createElement("button");
+        button.className = "rank-option";
 
-
-        button.className =
-            "rank-option";
-
-
-        if (
-            rank.toUpperCase() ===
-            currentRank.toUpperCase()
-        ) {
-
-            button.classList.add(
-                "current"
-            );
-
+        if (rank.toUpperCase() === currentRank.toUpperCase()) {
+            button.classList.add("current");
         }
 
-
-        button.textContent =
-            rank;
-
-
-        button.onclick =
-            () => changeRank(rank);
-
-
+        button.textContent = rank;
+        button.onclick = () => changeRank(rank);
         grid.appendChild(button);
-
     });
-
 }
 
+window.changeRank = async function(newRank) {
 
-/* =========================================================
-   CHANGE RANK
-========================================================= */
+    const message = document.getElementById("rankMessage");
+    message.textContent = "UPDATING DATABASE...";
 
-window.changeRank =
-    async function(newRank) {
+    try {
+        await setDoc(profileRef, { rank: newRank }, { merge: true });
+        message.textContent = `RANK UPDATED TO ${newRank}.`;
 
-        const message =
-            document.getElementById(
-                "rankMessage"
-            );
+        setTimeout(() => closeRankModal(), 700);
 
+    } catch(error) {
+        console.error("Rank update error:", error);
+        message.textContent = "DATABASE ERROR. RANK WAS NOT UPDATED.";
+    }
+};
 
-        message.textContent =
-            "UPDATING DATABASE...";
+window.saveProfile = async function() {
 
+    const message = document.getElementById("editMessage");
+    message.textContent = "SAVING DATABASE RECORD...";
 
-        try {
+    const currentRank = document.getElementById("infoRank").textContent.trim();
 
-            await setDoc(
-
-                profileRef,
-
-                {
-                    rank: newRank
-                },
-
-                {
-                    merge: true
-                }
-
-            );
-
-
-            message.textContent =
-                `RANK UPDATED TO ${newRank}.`;
-
-
-            setTimeout(() => {
-
-                closeRankModal();
-
-            }, 700);
-
-
-        }
-
-        catch(error) {
-
-            console.error(
-                "Rank update error:",
-                error
-            );
-
-
-            message.textContent =
-                "DATABASE ERROR. RANK WAS NOT UPDATED.";
-
-        }
-
+    const data = {
+        name: document.getElementById("editName").value.trim(),
+        codename: document.getElementById("editCodename").value.trim(),
+        dob: document.getElementById("editDOB").value.trim(),
+        blood: document.getElementById("editBlood").value.trim(),
+        occupation: document.getElementById("editOccupation").value.trim(),
+        branch: document.getElementById("editBranch").value.trim(),
+        status: document.getElementById("editStatus").value.trim(),
+        origin: document.getElementById("editOrigin").value.trim(),
+        service: document.getElementById("editService").value.trim(),
+        summary: document.getElementById("editSummary").value.trim(),
+        serviceHistory: document.getElementById("editServiceHistory").value,
+        story: document.getElementById("editStory").value,
+        rank: currentRank || "MSGT"
     };
 
+    try {
+        await setDoc(profileRef, data, { merge: true });
 
-/* =========================================================
-   SAVE PROFILE
-========================================================= */
+        message.textContent = "DATABASE RECORD UPDATED.";
 
-window.saveProfile =
-    async function() {
+        setTimeout(() => closeEdit(), 700);
 
-        const message =
-            document.getElementById(
-                "editMessage"
-            );
-
-
-        message.textContent =
-            "SAVING DATABASE RECORD...";
-
-
-        const currentRank =
-            document.getElementById(
-                "infoRank"
-            ).textContent.trim();
-
-
-        const data = {
-
-            name:
-                document.getElementById(
-                    "editName"
-                ).value.trim(),
-
-            codename:
-                document.getElementById(
-                    "editCodename"
-                ).value.trim(),
-
-            dob:
-                document.getElementById(
-                    "editDOB"
-                ).value.trim(),
-
-            blood:
-                document.getElementById(
-                    "editBlood"
-                ).value.trim(),
-
-            occupation:
-                document.getElementById(
-                    "editOccupation"
-                ).value.trim(),
-
-            branch:
-                document.getElementById(
-                    "editBranch"
-                ).value.trim(),
-
-            status:
-                document.getElementById(
-                    "editStatus"
-                ).value.trim(),
-
-            origin:
-                document.getElementById(
-                    "editOrigin"
-                ).value.trim(),
-
-            service:
-                document.getElementById(
-                    "editService"
-                ).value.trim(),
-
-            summary:
-                document.getElementById(
-                    "editSummary"
-                ).value.trim(),
-
-            serviceHistory:
-                document.getElementById(
-                    "editServiceHistory"
-                ).value,
-
-            story:
-                document.getElementById(
-                    "editStory"
-                ).value,
-
-            rank:
-                currentRank || "MSGT"
-
-        };
-
-
-        try {
-
-            await setDoc(
-
-                profileRef,
-
-                data,
-
-                {
-                    merge: true
-                }
-
-            );
-
-
-            message.textContent =
-                "DATABASE RECORD UPDATED.";
-
-
-            setTimeout(() => {
-
-                closeEdit();
-
-            }, 700);
-
-        }
-
-
-        catch(error) {
-
-            console.error(
-                "Profile save error:",
-                error
-            );
-
-
-            message.textContent =
-                "DATABASE ERROR. CHANGES NOT SAVED.";
-
-        }
-
-    };
-
-
-/* =========================================================
-   FIRESTORE REALTIME LISTENER
-========================================================= */
+    } catch(error) {
+        console.error("Profile save error:", error);
+        message.textContent = "DATABASE ERROR. CHANGES NOT SAVED.";
+    }
+};
 
 onSnapshot(
-
     profileRef,
-
     snapshot => {
-
         if (snapshot.exists()) {
-
-            displayProfile(
-                snapshot.data()
-            );
-
+            displayProfile(snapshot.data());
+        } else {
+            displayProfile(defaultProfile);
         }
-
-        else {
-
-            displayProfile(
-                defaultProfile
-            );
-
-        }
-
     },
-
     error => {
-
-        console.error(
-            "Profile listener error:",
-            error
-        );
-
-
-        displayProfile(
-            defaultProfile
-        );
-
+        console.error("Profile listener error:", error);
+        displayProfile(defaultProfile);
     }
-
 );
 
+window.openPassword = function() {
 
-/* =========================================================
-   EDIT PROFILE PASSWORD
-========================================================= */
+    document.getElementById("passwordModal").classList.add("active");
+    document.getElementById("passwordInput").value = "";
+    document.getElementById("passwordError").style.display = "none";
 
-window.openPassword =
-    function() {
+    setTimeout(() => {
+        document.getElementById("passwordInput").focus();
+    }, 100);
+};
 
-        document.getElementById(
-            "passwordModal"
-        ).classList.add("active");
+window.closePassword = function() {
+    document.getElementById("passwordModal").classList.remove("active");
+};
 
+window.checkPassword = function() {
 
-        document.getElementById(
-            "passwordInput"
-        ).value = "";
+    const input = document.getElementById("passwordInput").value;
 
-
-        document.getElementById(
-            "passwordError"
-        ).style.display =
-            "none";
-
-
-        setTimeout(() => {
-
-            document.getElementById(
-                "passwordInput"
-            ).focus();
-
-        }, 100);
-
-    };
-
-
-window.closePassword =
-    function() {
-
-        document.getElementById(
-            "passwordModal"
-        ).classList.remove("active");
-
-    };
-
-
-window.checkPassword =
-    function() {
-
-        const input =
-            document.getElementById(
-                "passwordInput"
-            ).value;
-
-
-        if (
-            input === EDIT_PASSWORD
-        ) {
-
-            closePassword();
-
-            openEditModal();
-
-        }
-
-        else {
-
-            document.getElementById(
-                "passwordError"
-            ).style.display =
-                "block";
-
-        }
-
-    };
-
-
-/* =========================================================
-   OPEN EDIT MODAL
-========================================================= */
+    if (input === EDIT_PASSWORD) {
+        closePassword();
+        openEditModal();
+    } else {
+        document.getElementById("passwordError").style.display = "block";
+    }
+};
 
 function openEditModal() {
 
-    document.getElementById(
-        "editName"
-    ).value =
-        document.getElementById(
-            "infoName"
-        ).textContent;
+    document.getElementById("editName").value = document.getElementById("infoName").textContent;
+    document.getElementById("editCodename").value = document.getElementById("infoCodename").textContent;
+    document.getElementById("editDOB").value = document.getElementById("infoDOB").textContent;
+    document.getElementById("editBlood").value = document.getElementById("infoBlood").textContent;
+    document.getElementById("editOccupation").value = document.getElementById("infoOccupation").textContent;
+    document.getElementById("editBranch").value = document.getElementById("infoBranch").textContent;
+    document.getElementById("editStatus").value = document.getElementById("infoStatus").textContent;
+    document.getElementById("editOrigin").value = document.getElementById("infoOrigin").textContent;
+    document.getElementById("editService").value = document.getElementById("displayService").textContent;
+    document.getElementById("editSummary").value = document.getElementById("displaySummary").textContent;
+    document.getElementById("editStory").value = document.getElementById("displayStory").textContent;
+    document.getElementById("editServiceHistory").value = getServiceHistoryText();
+    document.getElementById("editMessage").textContent = "";
 
-
-    document.getElementById(
-        "editCodename"
-    ).value =
-        document.getElementById(
-            "infoCodename"
-        ).textContent;
-
-
-    document.getElementById(
-        "editDOB"
-    ).value =
-        document.getElementById(
-            "infoDOB"
-        ).textContent;
-
-
-    document.getElementById(
-        "editBlood"
-    ).value =
-        document.getElementById(
-            "infoBlood"
-        ).textContent;
-
-
-    document.getElementById(
-        "editOccupation"
-    ).value =
-        document.getElementById(
-            "infoOccupation"
-        ).textContent;
-
-
-    document.getElementById(
-        "editBranch"
-    ).value =
-        document.getElementById(
-            "infoBranch"
-        ).textContent;
-
-
-    document.getElementById(
-        "editStatus"
-    ).value =
-        document.getElementById(
-            "infoStatus"
-        ).textContent;
-
-
-    document.getElementById(
-        "editOrigin"
-    ).value =
-        document.getElementById(
-            "infoOrigin"
-        ).textContent;
-
-
-    document.getElementById(
-        "editService"
-    ).value =
-        document.getElementById(
-            "displayService"
-        ).textContent;
-
-
-    document.getElementById(
-        "editSummary"
-    ).value =
-        document.getElementById(
-            "displaySummary"
-        ).textContent;
-
-
-    document.getElementById(
-        "editStory"
-    ).value =
-        document.getElementById(
-            "displayStory"
-        ).textContent;
-
-
-    document.getElementById(
-        "editServiceHistory"
-    ).value =
-        getServiceHistoryText();
-
-
-    document.getElementById(
-        "editMessage"
-    ).textContent = "";
-
-
-    document.getElementById(
-        "editModal"
-    ).classList.add("active");
-
+    document.getElementById("editModal").classList.add("active");
 }
-
-
-/* =========================================================
-   SERVICE HISTORY TEXT
-========================================================= */
 
 function getServiceHistoryText() {
 
-    const items =
-        document.querySelectorAll(
-            "#displayServiceHistory .service-item"
-        );
-
-
+    const items = document.querySelectorAll("#displayServiceHistory .service-item");
     const result = [];
-
 
     items.forEach(item => {
 
-        const rank =
-            item.querySelector(
-                ".service-rank"
-            )?.textContent.trim() || "";
+        const rank = item.querySelector(".service-rank")?.textContent.trim() || "";
+        const date = item.querySelector(".service-date")?.textContent.trim() || "";
+        const description = item.querySelector(".service-description")?.textContent.trim() || "";
 
-
-        const date =
-            item.querySelector(
-                ".service-date"
-            )?.textContent.trim() || "";
-
-
-        const description =
-            item.querySelector(
-                ".service-description"
-            )?.textContent.trim() || "";
-
-
-        result.push(
-
-            [
-                rank,
-                date,
-                description
-            ]
-            .filter(Boolean)
-            .join("\n")
-
-        );
-
+        result.push([rank, date, description].filter(Boolean).join("\n"));
     });
 
-
     return result.join("\n\n");
-
 }
 
+window.closeEdit = function() {
+    document.getElementById("editModal").classList.remove("active");
+};
 
-/* =========================================================
-   CLOSE EDIT
-========================================================= */
+window.openRankPassword = function() {
 
-window.closeEdit =
-    function() {
+    document.getElementById("rankPasswordModal").classList.add("active");
+    document.getElementById("rankPasswordInput").value = "";
+    document.getElementById("rankPasswordError").style.display = "none";
 
-        document.getElementById(
-            "editModal"
-        ).classList.remove("active");
+    setTimeout(() => {
+        document.getElementById("rankPasswordInput").focus();
+    }, 100);
+};
 
-    };
+window.closeRankPassword = function() {
+    document.getElementById("rankPasswordModal").classList.remove("active");
+};
 
+window.checkRankPassword = function() {
 
-/* =========================================================
-   RANK PASSWORD
-========================================================= */
+    const input = document.getElementById("rankPasswordInput").value;
 
-window.openRankPassword =
-    function() {
+    if (input === RANK_PASSWORD) {
 
-        document.getElementById(
-            "rankPasswordModal"
-        ).classList.add("active");
+        closeRankPassword();
+        document.getElementById("rankMessage").textContent = "";
+        document.getElementById("rankModal").classList.add("active");
 
+    } else {
+        document.getElementById("rankPasswordError").style.display = "block";
+    }
+};
 
-        document.getElementById(
-            "rankPasswordInput"
-        ).value = "";
-
-
-        document.getElementById(
-            "rankPasswordError"
-        ).style.display =
-            "none";
-
-
-        setTimeout(() => {
-
-            document.getElementById(
-                "rankPasswordInput"
-            ).focus();
-
-        }, 100);
-
-    };
-
-
-window.closeRankPassword =
-    function() {
-
-        document.getElementById(
-            "rankPasswordModal"
-        ).classList.remove("active");
-
-    };
-
-
-window.checkRankPassword =
-    function() {
-
-        const input =
-            document.getElementById(
-                "rankPasswordInput"
-            ).value;
-
-
-        if (
-            input === RANK_PASSWORD
-        ) {
-
-            closeRankPassword();
-
-            document.getElementById(
-                "rankMessage"
-            ).textContent = "";
-
-
-            document.getElementById(
-                "rankModal"
-            ).classList.add("active");
-
-        }
-
-        else {
-
-            document.getElementById(
-                "rankPasswordError"
-            ).style.display =
-                "block";
-
-        }
-
-    };
-
-
-/* =========================================================
-   CLOSE RANK MODAL
-========================================================= */
-
-window.closeRankModal =
-    function() {
-
-        document.getElementById(
-            "rankModal"
-        ).classList.remove("active");
-
-    };
-
-
-/* =========================================================
-   HTML ESCAPE
-========================================================= */
+window.closeRankModal = function() {
+    document.getElementById("rankModal").classList.remove("active");
+};
 
 function escapeHTML(value) {
-
     return String(value)
-
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-
-        .replace(
-            /</g,
-            "&lt;"
-        )
-
-        .replace(
-            />/g,
-            "&gt;"
-        )
-
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }
 
+document.getElementById("passwordInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") checkPassword();
+});
 
-/* =========================================================
-   ENTER KEY - EDIT PASSWORD
-========================================================= */
+document.getElementById("rankPasswordInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") checkRankPassword();
+});
 
-document.getElementById(
-    "passwordInput"
-).addEventListener(
+document.getElementById("passwordModal").addEventListener("click", event => {
+    if (event.target.id === "passwordModal") closePassword();
+});
 
-    "keydown",
+document.getElementById("editModal").addEventListener("click", event => {
+    if (event.target.id === "editModal") closeEdit();
+});
 
-    event => {
+document.getElementById("rankPasswordModal").addEventListener("click", event => {
+    if (event.target.id === "rankPasswordModal") closeRankPassword();
+});
 
-        if (
-            event.key === "Enter"
-        ) {
-
-            checkPassword();
-
-        }
-
-    }
-
-);
-
-
-/* =========================================================
-   ENTER KEY - RANK PASSWORD
-========================================================= */
-
-document.getElementById(
-    "rankPasswordInput"
-).addEventListener(
-
-    "keydown",
-
-    event => {
-
-        if (
-            event.key === "Enter"
-        ) {
-
-            checkRankPassword();
-
-        }
-
-    }
-
-);
-
-
-/* =========================================================
-   CLICK OUTSIDE MODALS
-========================================================= */
-
-document.getElementById(
-    "passwordModal"
-).addEventListener(
-
-    "click",
-
-    event => {
-
-        if (
-            event.target.id ===
-            "passwordModal"
-        ) {
-
-            closePassword();
-
-        }
-
-    }
-
-);
-
-
-document.getElementById(
-    "editModal"
-).addEventListener(
-
-    "click",
-
-    event => {
-
-        if (
-            event.target.id ===
-            "editModal"
-        ) {
-
-            closeEdit();
-
-        }
-
-    }
-
-);
-
-
-document.getElementById(
-    "rankPasswordModal"
-).addEventListener(
-
-    "click",
-
-    event => {
-
-        if (
-            event.target.id ===
-            "rankPasswordModal"
-        ) {
-
-            closeRankPassword();
-
-        }
-
-    }
-
-);
-
-
-document.getElementById(
-    "rankModal"
-).addEventListener(
-
-    "click",
-
-    event => {
-
-        if (
-            event.target.id ===
-            "rankModal"
-        ) {
-
-            closeRankModal();
-
-        }
-
-    }
-
-);
+document.getElementById("rankModal").addEventListener("click", event => {
+    if (event.target.id === "rankModal") closeRankModal();
+});
 
 </script>
 
 </body>
-
 </html>
