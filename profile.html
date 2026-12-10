@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SITE-66 | Mercer</title>
@@ -24,13 +26,15 @@ body::before {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    background: repeating-linear-gradient(
-        0deg,
-        rgba(255,255,255,0.025) 0px,
-        rgba(255,255,255,0.025) 1px,
-        transparent 1px,
-        transparent 4px
-    );
+    background:
+        linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,0.025) 0px,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px,
+            transparent 4px
+        );
     z-index: 999;
     opacity: 0.5;
 }
@@ -60,6 +64,7 @@ header {
     font-size: 11px;
     display: block;
     margin-top: 4px;
+    letter-spacing: 2px;
 }
 
 nav {
@@ -74,9 +79,11 @@ nav a {
     text-decoration: none;
     font-size: 11px;
     letter-spacing: 1px;
+    transition: 0.2s;
 }
 
-nav a:hover, nav a.active { color: #b9dcff; }
+nav a:hover { color: #71baff; }
+nav a.active { color: #b9dcff; }
 
 main {
     width: 100%;
@@ -172,23 +179,22 @@ main {
     margin-top: 25px;
 }
 
-button {
-    font-family: "Courier New", monospace;
-    cursor: pointer;
-}
-
 .control-bar button {
     padding: 12px 20px;
     background: #080d13;
     color: #a9d6f8;
     border: 1px solid #315777;
+    font-family: "Courier New", monospace;
     font-size: 11px;
     letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 .control-bar button:hover {
     background: #12558d;
     color: white;
+    box-shadow: 0 0 15px rgba(35,130,210,0.3);
 }
 
 .info-grid {
@@ -261,6 +267,42 @@ button {
     color: #8799a8;
     font-size: 11px;
     margin-top: 7px;
+}
+
+.item-log-entry {
+    border-left: 2px solid #315777;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    background: rgba(20,40,60,0.15);
+}
+
+.item-log-name {
+    color: #b9dcff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.item-log-meta {
+    color: #60798d;
+    font-size: 10px;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.item-log-notes {
+    color: #8799a8;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 8px;
+    white-space: pre-line;
+}
+
+.item-log-empty {
+    color: #50687c;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 8px 0;
 }
 
 .story {
@@ -354,8 +396,10 @@ button {
     background: #0a1118;
     color: #9fd1f4;
     border: 1px solid #315777;
+    font-family: "Courier New", monospace;
     font-size: 11px;
     letter-spacing: 1px;
+    cursor: pointer;
 }
 
 .modal-buttons button:hover {
@@ -374,6 +418,53 @@ button {
     margin-top: 10px;
     display: none;
 }
+
+.item-log-folder {
+    border: 1px solid #203b52;
+    background: rgba(10, 20, 30, 0.45);
+    margin-bottom: 14px;
+    padding: 12px 15px;
+}
+
+.item-log-folder summary {
+    color: #9fd1f4;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    outline: none;
+}
+
+.item-log-folder-description {
+    color: #71889b;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 10px 0 12px;
+    white-space: pre-line;
+}
+
+.item-log-folder-items { margin-top: 12px; }
+
+.item-log-add-folder {
+    display: inline-block;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    background: #080d13;
+    color: #a9d6f8;
+    border: 1px solid #315777;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.item-log-add-folder:hover {
+    background: #12558d;
+    color: white;
+}
+
+/* RANK MENU */
+========================================================= */
 
 .rank-current {
     padding: 12px;
@@ -396,9 +487,12 @@ button {
     background: #080d13;
     color: #9bc9e9;
     border: 1px solid #26455e;
+    font-family: "Courier New", monospace;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.15s;
 }
 
 .rank-option:hover {
@@ -420,6 +514,10 @@ button {
     min-height: 16px;
 }
 
+/* =========================================================
+   FOOTER
+========================================================= */
+
 footer {
     text-align: center;
     color: #344a5c;
@@ -427,6 +525,10 @@ footer {
     letter-spacing: 2px;
     padding: 30px;
 }
+
+/* =========================================================
+   MOBILE
+========================================================= */
 
 @media (max-width: 800px) {
     header {
@@ -457,11 +559,13 @@ footer {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
     <div class="logo">
         SITE-66
@@ -489,19 +593,17 @@ footer {
     </div>
 
     <section class="profile-header">
-
         <div class="profile-image">
-            <img src="mercer.png" alt="Mercer">
+            <img src="mercer.png" alt="Mercer"
+                 onerror="this.style.display='none';">
         </div>
 
         <div class="profile-main">
             <div class="codename" id="displayCodename">MERCER</div>
             <h2 id="displayName">CONNOR REDMEN</h2>
-
             <div class="position" id="displayPosition">
                 GENERAL SECURITY // GENSEC
             </div>
-
             <div class="status" id="displayStatus">
                 ● ACTIVE PERSONNEL
             </div>
@@ -511,7 +613,6 @@ footer {
                 <button onclick="openPassword()">EDIT PROFILE</button>
             </div>
         </div>
-
     </section>
 
     <section class="section">
@@ -586,8 +687,16 @@ footer {
     </section>
 
     <section class="section">
-        <div class="section-title">PERSONNEL RECORD</div>
+        <div class="section-title">ITEMS LOG</div>
+        <div id="displayItemsLog">
+            <div class="item-log-empty">
+                NO ITEMS CURRENTLY RECORDED.
+            </div>
+        </div>
+    </section>
 
+    <section class="section">
+        <div class="section-title">PERSONNEL RECORD</div>
         <div class="info-grid">
             <div class="info-box">
                 <div class="info-label">BLOOD TYPE</div>
@@ -620,11 +729,9 @@ footer {
 </footer>
 
 <!-- PASSWORD MODAL -->
-
 <div class="modal" id="passwordModal">
     <div class="modal-box">
         <div class="modal-title">SECURITY VERIFICATION</div>
-
         <div class="modal-subtitle">
             ENTER PERSONNEL AUTHORIZATION CODE TO EDIT THIS FILE.
         </div>
@@ -646,7 +753,6 @@ footer {
 </div>
 
 <!-- EDIT PROFILE MODAL -->
-
 <div class="modal" id="editModal">
     <div class="modal-box">
         <div class="modal-title">EDIT PERSONNEL FILE</div>
@@ -706,7 +812,21 @@ footer {
 
         <div class="form-group">
             <label>SERVICE HISTORY</label>
-            <textarea id="editServiceHistory" placeholder="MSGT // SITE-66&#10;2026&#10;Promoted to Master Sergeant."></textarea>
+            <textarea id="editServiceHistory"
+                placeholder="Example: MSGT // SITE-66"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>ITEMS LOG</label>
+            <button type="button" class="item-log-add-folder"
+                    onclick="addItemsLogFolder()">+ ADD FOLDER</button>
+            <div class="modal-subtitle">
+                Use folders to group items. Each item uses three lines:
+                item name, status/date, then its description. Add a blank
+                line between items.
+            </div>
+            <div id="editItemsLogFolders"></div>
+            <textarea id="editItemsLog" style="display:none;"></textarea>
         </div>
 
         <div class="form-group">
@@ -714,411 +834,427 @@ footer {
             <textarea id="editStory"></textarea>
         </div>
 
-        <div class="rank-message" id="editMessage"></div>
-
         <div class="modal-buttons">
             <button onclick="saveProfile()">SAVE CHANGES</button>
             <button class="cancel" onclick="closeEdit()">CANCEL</button>
         </div>
     </div>
 </div>
+        };
 
-<!-- RANK PASSWORD MODAL -->
+        data.rank = currentRank;
 
-<div class="modal" id="rankPasswordModal">
-    <div class="modal-box">
-        <div class="modal-title">RANK AUTHORIZATION</div>
+        try {
 
-        <div class="modal-subtitle">
-            ENTER PERSONNEL AUTHORIZATION CODE TO MODIFY CURRENT RANK.
-        </div>
+            await setDoc(
+                profileRef,
+                data,
+                { merge: true }
+            );
 
-        <div class="form-group">
-            <label>AUTHORIZATION CODE</label>
-            <input type="password" id="rankPasswordInput" autocomplete="off">
-        </div>
+            message.textContent = "PROFILE SAVED SUCCESSFULLY.";
 
-        <div class="password-error" id="rankPasswordError">
-            INVALID AUTHORIZATION CODE.
-        </div>
+            setTimeout(() => {
+                closeEdit();
+            }, 700);
 
-        <div class="modal-buttons">
-            <button onclick="checkRankPassword()">VERIFY</button>
-            <button class="cancel" onclick="closeRankPassword()">CANCEL</button>
-        </div>
-    </div>
-</div>
+        } catch(error) {
 
-<!-- RANK SELECTION MODAL -->
+            console.error("Profile save error:", error);
 
-<div class="modal" id="rankModal">
-    <div class="modal-box">
-        <div class="modal-title">CHANGE PERSONNEL RANK</div>
+            message.textContent =
+                "DATABASE ERROR. PROFILE WAS NOT SAVED.";
 
-        <div class="modal-subtitle">
-            SELECT THE NEW RANK FOR CONNOR REDMEN // MERCER.
-        </div>
+        }
 
-        <div class="rank-current" id="currentRank">CURRENT RANK: MSGT</div>
-        <div class="rank-grid" id="rankGrid"></div>
-        <div class="rank-message" id="rankMessage"></div>
-
-        <div class="modal-buttons">
-            <button class="cancel" onclick="closeRankModal()">CLOSE</button>
-        </div>
-    </div>
-</div>
-
-<!-- FIREBASE -->
-
-<script type="module">
-
-import {
-    initializeApp
-} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
-
-import {
-    getFirestore,
-    doc,
-    setDoc,
-    onSnapshot
-} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
-
-const firebaseConfig = {
-    apiKey: "YOUR_FIREBASE_API_KEY",
-    authDomain: "site-66-database.firebaseapp.com",
-    projectId: "site-66-database",
-    storageBucket: "site-66-database.firebasestorage.app",
-    messagingSenderId: "447627858856",
-    appId: "1:447627858856:web:5c0054d7ebca897939039d",
-    measurementId: "G-ZNKTWYZXY8"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const profileRef = doc(db, "profiles", "mercer");
-
-const EDIT_PASSWORD = "Mercer66";
-const RANK_PASSWORD = "Mercer66";
-
-const RANKS = [
-    "PVT", "PV2", "PFC", "LCPL", "CPL",
-    "SGT", "SSGT", "SFC", "MSGT", "SGM",
-    "WO", "2LT", "1LT", "XO", "CPT"
-];
-
-const defaultProfile = {
-    name: "Connor Redmen",
-    codename: "Mercer",
-    rank: "MSGT",
-    dob: "UNKNOWN",
-    blood: "UNKNOWN",
-    occupation: "General Security",
-    branch: "GENSEC",
-    status: "ACTIVE",
-    origin: "Fond du Lac, Wisconsin",
-    service: "SITE-66 // GENERAL SECURITY",
-    summary: "Personnel summary unavailable.",
-    serviceHistory: "",
-    story: "Personnel history unavailable."
-};
-
-function displayProfile(data) {
-
-    const p = {
-        ...defaultProfile,
-        ...data
     };
 
-    document.getElementById("displayCodename").textContent = p.codename.toUpperCase();
-    document.getElementById("displayName").textContent = p.name.toUpperCase();
-    document.getElementById("displayPosition").textContent =
-        `${p.occupation.toUpperCase()} // ${p.branch.toUpperCase()}`;
-    document.getElementById("displayStatus").textContent =
-        `● ${p.status.toUpperCase()} PERSONNEL`;
 
-    document.getElementById("infoName").textContent = p.name.toUpperCase();
-    document.getElementById("infoCodename").textContent = p.codename.toUpperCase();
-    document.getElementById("infoRank").textContent = (p.rank || "MSGT").toUpperCase();
-    document.getElementById("infoDOB").textContent = p.dob.toUpperCase();
-    document.getElementById("infoBlood").textContent = p.blood.toUpperCase();
-    document.getElementById("infoOccupation").textContent = p.occupation.toUpperCase();
-    document.getElementById("infoBranch").textContent = p.branch.toUpperCase();
-    document.getElementById("infoOrigin").textContent = p.origin.toUpperCase();
-    document.getElementById("infoStatus").textContent = p.status.toUpperCase();
+/* =========================================================
+   OPEN EDIT PROFILE
+========================================================= */
 
-    document.getElementById("displaySummary").textContent = p.summary;
-    document.getElementById("displayBlood").textContent = p.blood.toUpperCase();
-    document.getElementById("displayDOB").textContent = p.dob.toUpperCase();
-    document.getElementById("displayService").textContent = p.service.toUpperCase();
-    document.getElementById("displayStory").textContent = p.story;
+window.openEdit =
+    function(data) {
 
-    document.getElementById("currentRank").textContent =
-        `CURRENT RANK: ${(p.rank || "MSGT").toUpperCase()}`;
+        const p = {
+            ...defaultProfile,
+            ...data
+        };
 
-    buildRankMenu(p.rank || "MSGT");
-    buildServiceHistory(p.serviceHistory);
+        document.getElementById("editName").value = p.name;
+        document.getElementById("editCodename").value = p.codename;
+        document.getElementById("editDOB").value = p.dob;
+        document.getElementById("editBlood").value = p.blood;
+        document.getElementById("editOccupation").value = p.occupation;
+        document.getElementById("editBranch").value = p.branch;
+        document.getElementById("editStatus").value = p.status;
+        document.getElementById("editOrigin").value = p.origin;
+        document.getElementById("editService").value = p.service;
+        document.getElementById("editSummary").value = p.summary;
+        document.getElementById("editServiceHistory").value = p.serviceHistory;
+        document.getElementById("editItemsLog").value = p.itemsLog;
+        document.getElementById("editStory").value = p.story;
+
+        document.getElementById("editModal").classList.add("active");
+
+    };
+
+
+/* =========================================================
+   ITEMS LOG FOLDER EDITOR
+========================================================= */
+
+function addItemsLogFolder(name = "", description = "", items = "") {
+
+    const container =
+        document.getElementById("editItemsLogFolders");
+
+    const folder = document.createElement("div");
+    folder.className = "item-log-folder";
+    folder.style.marginTop = "12px";
+
+    const nameGroup = document.createElement("div");
+    nameGroup.className = "form-group";
+
+    const nameLabel = document.createElement("label");
+    nameLabel.textContent = "FOLDER NAME";
+
+    const nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.placeholder = "Example: PERSONAL EQUIPMENT";
+    nameInput.value = name;
+
+    nameGroup.append(nameLabel, nameInput);
+
+    const descriptionGroup = document.createElement("div");
+    descriptionGroup.className = "form-group";
+
+    const descriptionLabel = document.createElement("label");
+    descriptionLabel.textContent = "FOLDER DESCRIPTION";
+
+    const descriptionInput = document.createElement("textarea");
+    descriptionInput.placeholder = "Describe what this folder contains...";
+    descriptionInput.value = description;
+
+    descriptionGroup.append(descriptionLabel, descriptionInput);
+
+    const itemsGroup = document.createElement("div");
+    itemsGroup.className = "form-group";
+
+    const itemsLabel = document.createElement("label");
+    itemsLabel.textContent = "ITEMS IN THIS FOLDER";
+
+    const itemsInput = document.createElement("textarea");
+    itemsInput.placeholder =
+        "ITEM NAME\nSTATUS / DATE\nDescription of the item.\n\nANOTHER ITEM\nSTATUS / DATE\nDescription...";
+    itemsInput.value = items;
+
+    itemsGroup.append(itemsLabel, itemsInput);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "item-log-add-folder";
+    removeButton.textContent = "REMOVE FOLDER";
+
+    removeButton.onclick = () => folder.remove();
+
+    folder.append(
+        nameGroup,
+        descriptionGroup,
+        itemsGroup,
+        removeButton
+    );
+
+    container.appendChild(folder);
+
+    updateItemsLogText();
+
+    nameInput.addEventListener("input", updateItemsLogText);
+    descriptionInput.addEventListener("input", updateItemsLogText);
+    itemsInput.addEventListener("input", updateItemsLogText);
+
+    return folder;
+
 }
 
-function buildServiceHistory(history) {
 
-    const container = document.getElementById("displayServiceHistory");
+function updateItemsLogText() {
+
+    const container =
+        document.getElementById("editItemsLogFolders");
+
+    const folders =
+        Array.from(container.querySelectorAll(".item-log-folder"));
+
+    const output = [];
+
+    folders.forEach(folder => {
+
+        const inputs = folder.querySelectorAll("input, textarea");
+
+        const name = inputs[0]?.value.trim() || "UNNAMED FOLDER";
+        const description = inputs[1]?.value.trim() || "";
+        const items = inputs[2]?.value.trim() || "";
+
+        let block = `[[FOLDER: ${name}]]`;
+
+        if (description) {
+            block += `\nDESCRIPTION: ${description}`;
+        }
+
+        if (items) {
+            block += `\n\n${items}`;
+        }
+
+        output.push(block);
+
+    });
+
+    document.getElementById("editItemsLog").value =
+        output.join("\n\n");
+
+}
+
+
+/* =========================================================
+   LOAD ITEMS LOG FOLDERS INTO EDITOR
+========================================================= */
+
+function loadItemsLogFolders(itemsLog) {
+
+    const container =
+        document.getElementById("editItemsLogFolders");
+
     container.innerHTML = "";
 
-    if (!history || !history.trim()) {
-        container.innerHTML = `
-            <div class="service-item">
-                <div class="service-rank">CURRENT ASSIGNMENT</div>
-                <div class="service-date">SITE-66</div>
-                <div class="service-description">General Security personnel.</div>
-            </div>
-        `;
+    if (!itemsLog || !itemsLog.trim()) {
         return;
     }
 
-    const entries = history.split("\n\n").map(x => x.trim()).filter(Boolean);
+    const blocks =
+        itemsLog.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
 
-    entries.forEach(entry => {
+    let currentFolder = null;
 
-        const lines = entry.split("\n").map(x => x.trim()).filter(Boolean);
-        const rank = lines[0] || "UNKNOWN";
-        const date = lines[1] || "";
-        const description = lines.slice(2).join(" ");
+    blocks.forEach(block => {
 
-        const div = document.createElement("div");
-        div.className = "service-item";
+        const match =
+            block.match(/^\[\[FOLDER:\s*(.*?)\]\]\s*([\s\S]*)$/i);
 
-        div.innerHTML = `
-            <div class="service-rank">${escapeHTML(rank)}</div>
-            <div class="service-date">${escapeHTML(date)}</div>
-            <div class="service-description">${escapeHTML(description)}</div>
-        `;
+        if (match) {
 
-        container.appendChild(div);
-    });
-}
+            const name = match[1] || "";
 
-function buildRankMenu(currentRank) {
+            let rest = (match[2] || "").trim();
 
-    const grid = document.getElementById("rankGrid");
-    grid.innerHTML = "";
+            let description = "";
+            let items = "";
 
-    RANKS.forEach(rank => {
+            const descriptionMatch =
+                rest.match(/^DESCRIPTION:\s*([\s\S]*?)(?:\n\n([\s\S]*))?$/i);
 
-        const button = document.createElement("button");
-        button.className = "rank-option";
+            if (descriptionMatch) {
+                description = descriptionMatch[1].trim();
+                items = (descriptionMatch[2] || "").trim();
+            } else {
+                items = rest;
+            }
 
-        if (rank.toUpperCase() === currentRank.toUpperCase()) {
-            button.classList.add("current");
+            currentFolder =
+                addItemsLogFolder(name, description, items);
+
+            return;
+
         }
 
-        button.textContent = rank;
-        button.onclick = () => changeRank(rank);
-        grid.appendChild(button);
+        if (currentFolder) {
+
+            const textareas =
+                currentFolder.querySelectorAll("textarea");
+
+            if (textareas[1]) {
+                textareas[1].value +=
+                    (textareas[1].value ? "\n\n" : "") + block;
+            }
+
+        } else {
+
+            currentFolder =
+                addItemsLogFolder("GENERAL ITEMS", "", block);
+
+        }
+
     });
+
+    updateItemsLogText();
+
 }
 
-window.changeRank = async function(newRank) {
 
-    const message = document.getElementById("rankMessage");
-    message.textContent = "UPDATING DATABASE...";
+/* =========================================================
+   EDIT PROFILE MODAL HELPERS
+========================================================= */
 
-    try {
-        await setDoc(profileRef, { rank: newRank }, { merge: true });
-        message.textContent = `RANK UPDATED TO ${newRank}.`;
+window.closeEdit =
+    function() {
 
-        setTimeout(() => closeRankModal(), 700);
+        document.getElementById("editModal").classList.remove("active");
 
-    } catch(error) {
-        console.error("Rank update error:", error);
-        message.textContent = "DATABASE ERROR. RANK WAS NOT UPDATED.";
-    }
-};
-
-window.saveProfile = async function() {
-
-    const message = document.getElementById("editMessage");
-    message.textContent = "SAVING DATABASE RECORD...";
-
-    const currentRank = document.getElementById("infoRank").textContent.trim();
-
-    const data = {
-        name: document.getElementById("editName").value.trim(),
-        codename: document.getElementById("editCodename").value.trim(),
-        dob: document.getElementById("editDOB").value.trim(),
-        blood: document.getElementById("editBlood").value.trim(),
-        occupation: document.getElementById("editOccupation").value.trim(),
-        branch: document.getElementById("editBranch").value.trim(),
-        status: document.getElementById("editStatus").value.trim(),
-        origin: document.getElementById("editOrigin").value.trim(),
-        service: document.getElementById("editService").value.trim(),
-        summary: document.getElementById("editSummary").value.trim(),
-        serviceHistory: document.getElementById("editServiceHistory").value,
-        story: document.getElementById("editStory").value,
-        rank: currentRank || "MSGT"
     };
 
-    try {
-        await setDoc(profileRef, data, { merge: true });
 
-        message.textContent = "DATABASE RECORD UPDATED.";
+window.openPassword =
+    function() {
 
-        setTimeout(() => closeEdit(), 700);
+        document.getElementById("passwordInput").value = "";
+        document.getElementById("passwordError").style.display = "none";
+        document.getElementById("passwordModal").classList.add("active");
 
-    } catch(error) {
-        console.error("Profile save error:", error);
-        message.textContent = "DATABASE ERROR. CHANGES NOT SAVED.";
-    }
-};
+    };
 
-onSnapshot(
-    profileRef,
-    snapshot => {
-        if (snapshot.exists()) {
-            displayProfile(snapshot.data());
+
+window.closePassword =
+    function() {
+
+        document.getElementById("passwordModal").classList.remove("active");
+
+    };
+
+
+window.checkPassword =
+    function() {
+
+        const input =
+            document.getElementById("passwordInput").value;
+
+        if (input === EDIT_PASSWORD) {
+
+            closePassword();
+
+            openEdit(currentProfile);
+
         } else {
-            displayProfile(defaultProfile);
+
+            document.getElementById("passwordError").style.display = "block";
+
         }
-    },
-    error => {
-        console.error("Profile listener error:", error);
-        displayProfile(defaultProfile);
-    }
-);
 
-window.openPassword = function() {
+    };
 
-    document.getElementById("passwordModal").classList.add("active");
-    document.getElementById("passwordInput").value = "";
-    document.getElementById("passwordError").style.display = "none";
 
-    setTimeout(() => {
-        document.getElementById("passwordInput").focus();
-    }, 100);
-};
+/* =========================================================
+   RANK PASSWORD HELPERS
+========================================================= */
 
-window.closePassword = function() {
-    document.getElementById("passwordModal").classList.remove("active");
-};
+window.openRankPassword =
+    function() {
 
-window.checkPassword = function() {
+        document.getElementById("rankPasswordInput").value = "";
+        document.getElementById("rankPasswordError").style.display = "none";
+        document.getElementById("rankPasswordModal").classList.add("active");
 
-    const input = document.getElementById("passwordInput").value;
+    };
 
-    if (input === EDIT_PASSWORD) {
-        closePassword();
-        openEditModal();
-    } else {
-        document.getElementById("passwordError").style.display = "block";
-    }
-};
 
-function openEditModal() {
+window.closeRankPassword =
+    function() {
 
-    document.getElementById("editName").value = document.getElementById("infoName").textContent;
-    document.getElementById("editCodename").value = document.getElementById("infoCodename").textContent;
-    document.getElementById("editDOB").value = document.getElementById("infoDOB").textContent;
-    document.getElementById("editBlood").value = document.getElementById("infoBlood").textContent;
-    document.getElementById("editOccupation").value = document.getElementById("infoOccupation").textContent;
-    document.getElementById("editBranch").value = document.getElementById("infoBranch").textContent;
-    document.getElementById("editStatus").value = document.getElementById("infoStatus").textContent;
-    document.getElementById("editOrigin").value = document.getElementById("infoOrigin").textContent;
-    document.getElementById("editService").value = document.getElementById("displayService").textContent;
-    document.getElementById("editSummary").value = document.getElementById("displaySummary").textContent;
-    document.getElementById("editStory").value = document.getElementById("displayStory").textContent;
-    document.getElementById("editServiceHistory").value = getServiceHistoryText();
-    document.getElementById("editMessage").textContent = "";
+        document.getElementById("rankPasswordModal").classList.remove("active");
 
-    document.getElementById("editModal").classList.add("active");
-}
+    };
 
-function getServiceHistoryText() {
 
-    const items = document.querySelectorAll("#displayServiceHistory .service-item");
-    const result = [];
+window.checkRankPassword =
+    function() {
 
-    items.forEach(item => {
+        const input =
+            document.getElementById("rankPasswordInput").value;
 
-        const rank = item.querySelector(".service-rank")?.textContent.trim() || "";
-        const date = item.querySelector(".service-date")?.textContent.trim() || "";
-        const description = item.querySelector(".service-description")?.textContent.trim() || "";
+        if (input === RANK_PASSWORD) {
 
-        result.push([rank, date, description].filter(Boolean).join("\n"));
-    });
+            closeRankPassword();
 
-    return result.join("\n\n");
-}
+            document.getElementById("rankModal").classList.add("active");
 
-window.closeEdit = function() {
-    document.getElementById("editModal").classList.remove("active");
-};
+        } else {
 
-window.openRankPassword = function() {
+            document.getElementById("rankPasswordError").style.display = "block";
 
-    document.getElementById("rankPasswordModal").classList.add("active");
-    document.getElementById("rankPasswordInput").value = "";
-    document.getElementById("rankPasswordError").style.display = "none";
+        }
 
-    setTimeout(() => {
-        document.getElementById("rankPasswordInput").focus();
-    }, 100);
-};
+    };
 
-window.closeRankPassword = function() {
-    document.getElementById("rankPasswordModal").classList.remove("active");
-};
 
-window.checkRankPassword = function() {
+window.closeRankModal =
+    function() {
 
-    const input = document.getElementById("rankPasswordInput").value;
+        document.getElementById("rankModal").classList.remove("active");
 
-    if (input === RANK_PASSWORD) {
+    };
 
-        closeRankPassword();
-        document.getElementById("rankMessage").textContent = "";
-        document.getElementById("rankModal").classList.add("active");
 
-    } else {
-        document.getElementById("rankPasswordError").style.display = "block";
-    }
-};
-
-window.closeRankModal = function() {
-    document.getElementById("rankModal").classList.remove("active");
-};
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
 
 function escapeHTML(value) {
+
     return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
 }
 
-document.getElementById("passwordInput").addEventListener("keydown", event => {
-    if (event.key === "Enter") checkPassword();
+
+/* =========================================================
+   CURRENT PROFILE
+========================================================= */
+
+let currentProfile = {
+    ...defaultProfile
+};
+
+
+/* =========================================================
+   FIRESTORE LISTENER
+========================================================= */
+
+onSnapshot(profileRef, snapshot => {
+
+    if (snapshot.exists()) {
+
+        currentProfile = {
+            ...defaultProfile,
+            ...snapshot.data()
+        };
+
+        displayProfile(currentProfile);
+
+    } else {
+
+        currentProfile = {
+            ...defaultProfile
+        };
+
+        displayProfile(currentProfile);
+
+        setDoc(profileRef, defaultProfile, { merge: true })
+            .catch(error => console.error("Initial profile save failed:", error));
+
+    }
+
+}, error => {
+
+    console.error("Firebase listener error:", error);
+
+    displayProfile(currentProfile);
+
 });
 
-document.getElementById("rankPasswordInput").addEventListener("keydown", event => {
-    if (event.key === "Enter") checkRankPassword();
-});
-
-document.getElementById("passwordModal").addEventListener("click", event => {
-    if (event.target.id === "passwordModal") closePassword();
-});
-
-document.getElementById("editModal").addEventListener("click", event => {
-    if (event.target.id === "editModal") closeEdit();
-});
-
-document.getElementById("rankPasswordModal").addEventListener("click", event => {
-    if (event.target.id === "rankPasswordModal") closeRankPassword();
-});
-
-document.getElementById("rankModal").addEventListener("click", event => {
-    if (event.target.id === "rankModal") closeRankModal();
-});
 
 </script>
 
