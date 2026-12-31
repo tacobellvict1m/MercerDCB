@@ -7,46 +7,52 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>SITE-66 | Relations Database</title>
+<title>SITE-66 | Journal</title>
 
 <style>
 
-/* =====================================================
+/* =========================================
    RESET
-===================================================== */
+========================================= */
 
 * {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
+html,
 body {
     margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #05080c;
+    color: #dce8f2;
+    font-family: "Courier New", monospace;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
 
     background:
         radial-gradient(
-            circle at top,
-            #0b1b2d 0%,
-            #05090f 45%,
-            #020305 100%
+            circle at center,
+            rgba(20, 35, 50, 0.45),
+            #030507 80%
         );
 
-    color: white;
-
-    font-family: "Courier New", monospace;
-
     min-height: 100vh;
+
 }
 
 
-/* =====================================================
-   CRT SCANLINES
-===================================================== */
+/* =========================================
+   SCANLINES
+========================================= */
 
-body::after {
+body::before {
 
     content: "";
 
@@ -67,34 +73,186 @@ body::after {
             transparent 4px
         );
 
-    opacity: 0.35;
+}
+
+
+/* =========================================
+   ACCESS SCREEN
+========================================= */
+
+#access-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #020406;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 5000;
 
 }
 
 
-/* =====================================================
-   TOP LINE
-===================================================== */
+.access-box {
 
-.top-line {
+    width: min(500px, 90%);
 
-    height: 4px;
+    padding: 45px;
+
+    border: 1px solid #28577d;
+
+    background:
+        rgba(5, 10, 15, 0.96);
+
+    box-shadow:
+        0 0 30px rgba(0, 100, 180, 0.15);
+
+    text-align: center;
+
+}
+
+
+.access-logo {
+
+    color: #4ca6ff;
+
+    font-size: 13px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.access-box h1 {
+
+    margin: 0;
+
+    color: white;
+
+    font-size: 32px;
+
+    letter-spacing: 5px;
+
+}
+
+
+.access-box p {
+
+    color: #718293;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    margin-top: 20px;
+
+}
+
+
+.access-box input {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 20px;
+
+    background: #020507;
+
+    border: 1px solid #315b80;
+
+    color: white;
+
+    outline: none;
+
+    font-family: "Courier New", monospace;
+
+    text-align: center;
+
+}
+
+
+.access-box input:focus {
+
+    border-color: #4ca6ff;
+
+    box-shadow:
+        0 0 12px rgba(76,166,255,0.2);
+
+}
+
+
+.access-box button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 15px;
+
+    background: #0b1620;
+
+    border: 1px solid #1677ff;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-family: "Courier New", monospace;
+
+    letter-spacing: 3px;
+
+}
+
+
+.access-box button:hover {
 
     background: #1677ff;
 
     box-shadow:
-        0 0 20px rgba(22,119,255,0.8);
+        0 0 20px rgba(22,119,255,0.35);
 
 }
 
 
-/* =====================================================
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+#journal-page {
+
+    display: none;
+
+    min-height: 100vh;
+
+}
+
+
+/* =========================================
    HEADER
-===================================================== */
+========================================= */
 
 header {
 
-    padding: 22px 7%;
+    padding: 25px 40px;
+
+    border-bottom: 1px solid #1b354b;
+
+    background:
+        rgba(3, 8, 13, 0.95);
+
+}
+
+
+.header-top {
 
     display: flex;
 
@@ -102,47 +260,49 @@ header {
 
     align-items: center;
 
-    gap: 30px;
-
-    background:
-        linear-gradient(
-            180deg,
-            #0b1624,
-            #05090f
-        );
-
-    border-bottom: 1px solid #193b59;
+    gap: 20px;
 
 }
 
 
-.site-name h1 {
+.site-title {
 
-    margin: 0;
+    color: white;
 
-    font-size: 22px;
+    font-size: 25px;
 
-    letter-spacing: 4px;
+    letter-spacing: 5px;
 
 }
 
 
-.site-name p {
+.site-subtitle {
 
-    margin: 7px 0 0;
+    color: #52738f;
 
-    color: #6f94b5;
+    font-size: 11px;
 
-    font-size: 9px;
+    letter-spacing: 3px;
+
+    margin-top: 6px;
+
+}
+
+
+.status {
+
+    color: #62b5ff;
+
+    font-size: 11px;
 
     letter-spacing: 2px;
 
 }
 
 
-/* =====================================================
+/* =========================================
    NAVIGATION
-===================================================== */
+========================================= */
 
 nav {
 
@@ -150,26 +310,26 @@ nav {
 
     flex-wrap: wrap;
 
-    justify-content: flex-end;
+    gap: 10px;
 
-    gap: 5px;
+    margin-top: 25px;
 
 }
 
 
 nav a {
 
-    padding: 9px 12px;
-
-    color: #9bbbd6;
+    color: #7e9bb2;
 
     text-decoration: none;
 
-    border: 1px solid transparent;
+    border: 1px solid #1d3b54;
 
-    font-size: 10px;
+    padding: 9px 13px;
 
-    letter-spacing: 2px;
+    font-size: 11px;
+
+    letter-spacing: 1px;
 
     transition: 0.2s;
 
@@ -180,90 +340,36 @@ nav a:hover {
 
     color: white;
 
-    background:
-        rgba(22,119,255,0.12);
+    border-color: #1677ff;
+
+    background: rgba(22,119,255,0.12);
+
+}
+
+
+nav a.active {
+
+    color: white;
 
     border-color: #1677ff;
 
 }
 
 
-/* =====================================================
-   PAGE HEADER
-===================================================== */
-
-.page-header {
-
-    width: 86%;
-
-    max-width: 1200px;
-
-    margin: auto;
-
-    padding: 65px 0 40px;
-
-    border-bottom: 1px solid #193b59;
-
-}
-
-
-.page-label {
-
-    color: #4c9ddd;
-
-    font-size: 10px;
-
-    letter-spacing: 4px;
-
-}
-
-
-.page-header h1 {
-
-    margin: 15px 0;
-
-    font-size: clamp(40px, 7vw, 75px);
-
-    letter-spacing: 6px;
-
-}
-
-
-.page-header p {
-
-    color: #8199ad;
-
-    max-width: 750px;
-
-    font-size: 11px;
-
-    line-height: 1.8;
-
-}
-
-
-/* =====================================================
-   MAIN
-===================================================== */
+/* =========================================
+   CONTENT
+========================================= */
 
 .container {
 
-    width: 86%;
+    width: min(1100px, 92%);
 
-    max-width: 1200px;
-
-    margin: auto;
-
-    padding: 45px 0 100px;
+    margin: 45px auto;
 
 }
 
 
-/* =====================================================
-   DATABASE BAR
-===================================================== */
-
-.database-bar {
+.page-heading {
 
     display: flex;
 
@@ -275,56 +381,56 @@ nav a:hover {
 
     margin-bottom: 30px;
 
-    padding: 18px 20px;
-
-    background: #050b12;
-
-    border: 1px solid #193b59;
-
 }
 
 
-.database-status {
+.page-heading h1 {
 
-    color: #71879a;
-
-    font-size: 9px;
-
-    letter-spacing: 2px;
-
-}
-
-
-.database-status span {
-
-    color: #32d46b;
-
-}
-
-
-/* =====================================================
-   ADD BUTTON
-===================================================== */
-
-.add-button {
-
-    padding: 12px 18px;
-
-    border: 1px solid #1677ff;
-
-    background: rgba(22,119,255,0.08);
+    margin: 0;
 
     color: white;
 
+    font-size: 28px;
+
+    letter-spacing: 5px;
+
+}
+
+
+.page-heading p {
+
+    color: #627b91;
+
+    font-size: 11px;
+
+    margin-top: 8px;
+
+}
+
+
+/* =========================================
+   ADD BUTTON
+========================================= */
+
+.add-button {
+
+    background: rgba(0,0,0,0.8);
+
+    border: 1px solid #1677ff;
+
+    color: #bcdfff;
+
+    padding: 13px 20px;
+
     font-family: "Courier New", monospace;
 
-    font-size: 9px;
+    font-size: 11px;
 
     letter-spacing: 2px;
 
     cursor: pointer;
 
-    transition: 0.2s;
+    white-space: nowrap;
 
 }
 
@@ -333,97 +439,104 @@ nav a:hover {
 
     background: #1677ff;
 
+    color: white;
+
     box-shadow:
-        0 0 20px rgba(22,119,255,0.25);
+        0 0 20px rgba(22,119,255,0.35);
 
 }
 
 
-/* =====================================================
-   RELATIONS GRID
-===================================================== */
+/* =========================================
+   JOURNAL ENTRIES
+========================================= */
 
-#relations {
+#entries-container {
 
-    display: grid;
+    display: flex;
 
-    grid-template-columns:
-        repeat(2, 1fr);
+    flex-direction: column;
 
-    gap: 15px;
+    gap: 20px;
 
 }
 
 
-/* =====================================================
-   RELATION CARD
-===================================================== */
+.journal-entry {
 
-.relation {
-
-    position: relative;
-
-    padding: 25px;
+    border: 1px solid #20394d;
 
     background:
-        linear-gradient(
-            145deg,
-            #0a1623,
-            #03070c
-        );
-
-    border: 1px solid #193b59;
-
-    transition: 0.2s;
-
-}
-
-
-.relation:hover {
-
-    border-color: #1677ff;
+        rgba(5, 11, 17, 0.94);
 
     box-shadow:
-        0 0 25px rgba(22,119,255,0.06);
+        0 0 20px rgba(0,0,0,0.25);
 
 }
 
 
-.relation-branch {
+.entry-header {
 
-    display: inline-block;
+    padding: 18px 20px;
 
-    margin-bottom: 12px;
+    border-bottom: 1px solid #1c3345;
 
-    padding: 6px 9px;
+    display: flex;
 
-    color: #4c9ddd;
+    justify-content: space-between;
 
-    border: 1px solid #193b59;
+    align-items: center;
 
-    font-size: 8px;
+    gap: 20px;
+
+}
+
+
+.entry-title {
+
+    color: white;
+
+    font-size: 17px;
 
     letter-spacing: 2px;
 
 }
 
 
-.relation-name {
+.entry-date {
 
-    margin: 0;
+    color: #52738f;
 
-    font-size: 24px;
+    font-size: 11px;
 
-    letter-spacing: 2px;
+    white-space: nowrap;
 
 }
 
 
-.relation-rank {
+.entry-body {
 
-    margin-top: 8px;
+    padding: 20px;
 
-    color: #71879a;
+}
+
+
+.entry-meta {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.meta-item {
+
+    color: #617e96;
 
     font-size: 10px;
 
@@ -432,304 +545,216 @@ nav a:hover {
 }
 
 
-.relation-status {
+.meta-item span {
 
-    margin-top: 20px;
-
-    color: #9bbbd6;
-
-    font-size: 10px;
-
-    line-height: 1.7;
+    color: #a8c9e3;
 
 }
 
 
-.relation-status span {
+.entry-text {
 
-    display: inline-block;
+    color: #b7c7d4;
 
-    margin-left: 5px;
+    font-size: 13px;
 
-    padding: 3px 7px;
+    line-height: 1.8;
 
-    border: 1px solid currentColor;
-
-    font-size: 8px;
-
-    letter-spacing: 1px;
+    white-space: pre-wrap;
 
 }
 
 
-/* =====================================================
-   STATUS COLORS
-===================================================== */
+.entry-actions {
 
-.status-active {
-    color: #32d46b;
-}
+    display: flex;
 
-.status-nonactive {
-    color: #d6a832;
-}
+    gap: 10px;
 
-.status-deceased {
-    color: #d64a4a;
-}
+    padding: 15px 20px;
 
-.status-missing {
-    color: #b84aff;
-}
+    border-top: 1px solid #162b3b;
 
-.status-retired {
-    color: #71879a;
-}
-
-.status-suspended {
-    color: #ff7b38;
-}
-
-.status-unknown {
-    color: #9bbbd6;
 }
 
 
-/* =====================================================
-   DELETE BUTTON
-===================================================== */
+.action-button {
 
-.delete-button {
+    padding: 8px 14px;
 
-    width: 100%;
+    background: #071018;
 
-    margin-top: 25px;
+    border: 1px solid #29465d;
 
-    padding: 10px;
-
-    background: transparent;
-
-    color: #d64a4a;
-
-    border: 1px solid #542b2b;
+    color: #8ca8bd;
 
     font-family: "Courier New", monospace;
 
-    font-size: 8px;
+    font-size: 10px;
 
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 
     cursor: pointer;
 
-    transition: 0.2s;
+}
+
+
+.action-button:hover {
+
+    border-color: #1677ff;
+
+    color: white;
 
 }
 
 
 .delete-button:hover {
 
-    background:
-        rgba(214,74,74,0.1);
+    border-color: #a33b3b;
 
-    border-color: #d64a4a;
+    color: #ff8c8c;
 
 }
 
 
-/* =====================================================
-   EMPTY DATABASE
-===================================================== */
+/* =========================================
+   EMPTY STATE
+========================================= */
 
-.empty {
+.empty-state {
 
-    grid-column: 1 / -1;
+    border: 1px dashed #27445b;
 
-    padding: 60px 20px;
+    padding: 50px;
 
     text-align: center;
 
-    color: #526a7c;
+    color: #50687b;
 
-    border: 1px solid #193b59;
-
-    background: #050b12;
-
-    font-size: 10px;
+    font-size: 12px;
 
     letter-spacing: 2px;
 
-    line-height: 1.8;
-
 }
 
 
-/* =====================================================
-   MESSAGE
-===================================================== */
-
-.message {
-
-    margin-top: 15px;
-
-    padding: 10px;
-
-    font-size: 9px;
-
-    line-height: 1.5;
-
-}
-
-
-.message.error {
-
-    color: #ff6464;
-
-    border: 1px solid #542b2b;
-
-    background:
-        rgba(214,74,74,0.08);
-
-}
-
-
-.message.success {
-
-    color: #32d46b;
-
-    border: 1px solid #245b38;
-
-    background:
-        rgba(50,212,107,0.08);
-
-}
-
-
-/* =====================================================
-   MODAL
-===================================================== */
+/* =========================================
+   MODALS
+========================================= */
 
 .modal {
+
+    display: none;
 
     position: fixed;
 
     inset: 0;
 
-    z-index: 10000;
+    background: rgba(0,0,0,0.82);
 
-    display: none;
-
-    align-items: center;
+    z-index: 8000;
 
     justify-content: center;
 
+    align-items: center;
+
     padding: 20px;
-
-    background:
-        rgba(0,0,0,0.82);
-
-}
-
-
-.modal.show {
-
-    display: flex;
 
 }
 
 
 .modal-box {
 
-    width: 100%;
+    width: min(650px, 100%);
 
-    max-width: 520px;
+    max-height: 90vh;
 
-    padding: 30px;
+    overflow-y: auto;
 
-    background:
-        linear-gradient(
-            145deg,
-            #0a1623,
-            #03070c
-        );
+    background: #050a0f;
 
-    border: 1px solid #193b59;
+    border: 1px solid #315b80;
 
     box-shadow:
-        0 0 50px rgba(0,0,0,0.8);
+        0 0 40px rgba(0,0,0,0.8);
+
+    padding: 30px;
 
 }
 
 
 .modal-box h2 {
 
-    margin: 0 0 20px;
+    margin: 0 0 25px 0;
 
     color: white;
 
-    font-size: 22px;
+    font-size: 20px;
 
     letter-spacing: 3px;
 
 }
 
 
-.modal-label {
+.form-group {
+
+    margin-bottom: 18px;
+
+}
+
+
+.form-group label {
 
     display: block;
 
-    margin-bottom: 8px;
+    color: #7190a7;
 
-    color: #4c9ddd;
-
-    font-size: 8px;
+    font-size: 10px;
 
     letter-spacing: 2px;
 
+    margin-bottom: 7px;
+
 }
 
 
-.modal-input,
-.modal-select,
-.modal-textarea {
+.form-group input,
+.form-group textarea,
+.form-group select {
 
     width: 100%;
 
-    padding: 12px;
+    background: #020507;
 
-    margin-bottom: 15px;
-
-    background: #02060a;
+    border: 1px solid #28445b;
 
     color: white;
 
-    border: 1px solid #193b59;
-
-    outline: none;
+    padding: 12px;
 
     font-family: "Courier New", monospace;
 
-    font-size: 11px;
+    outline: none;
 
 }
 
 
-.modal-input:focus,
-.modal-select:focus,
-.modal-textarea:focus {
+.form-group textarea {
 
-    border-color: #1677ff;
-
-    box-shadow:
-        0 0 10px rgba(22,119,255,0.12);
-
-}
-
-
-.modal-textarea {
-
-    min-height: 100px;
+    min-height: 180px;
 
     resize: vertical;
+
+    line-height: 1.6;
+
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+
+    border-color: #1677ff;
 
 }
 
@@ -738,159 +763,121 @@ nav a:hover {
 
     display: flex;
 
+    justify-content: flex-end;
+
     gap: 10px;
 
-    margin-top: 20px;
+    margin-top: 25px;
 
 }
 
 
-.modal-buttons button {
+.modal-button {
 
-    flex: 1;
+    padding: 11px 18px;
 
-    padding: 12px;
+    border: 1px solid #315b80;
 
-    font-family: "Courier New", monospace;
+    background: #071018;
 
-    font-size: 9px;
-
-    letter-spacing: 2px;
+    color: #a9c5d9;
 
     cursor: pointer;
 
+    font-family: "Courier New", monospace;
+
+    letter-spacing: 1px;
+
 }
 
 
-.save {
+.modal-button:hover {
+
+    border-color: #1677ff;
 
     color: white;
+
+}
+
+
+.primary-button {
+
+    border-color: #1677ff;
+
+    color: white;
+
+}
+
+
+.primary-button:hover {
 
     background: #1677ff;
 
-    border: 1px solid #1677ff;
-
 }
 
 
-.cancel {
-
-    color: #9bbbd6;
-
-    background: transparent;
-
-    border: 1px solid #193b59;
-
-}
-
-
-.cancel:hover {
-
-    border-color: #71879a;
-
-}
-
-
-/* =====================================================
-   DELETE CONFIRM
-===================================================== */
-
-.delete-confirm {
-
-    color: white;
-
-    background: #8f2222;
-
-    border: 1px solid #d64a4a;
-
-}
-
-
-.delete-confirm:hover {
-
-    background: #b52d2d;
-
-}
-
-
-/* =====================================================
+/* =========================================
    PASSWORD MODAL
-===================================================== */
+========================================= */
 
 .password-warning {
 
-    color: #71879a;
+    color: #5f9dcc;
 
-    font-size: 10px;
+    font-size: 11px;
 
-    line-height: 1.8;
+    line-height: 1.6;
 
     margin-bottom: 20px;
 
 }
 
 
-.lock-icon {
+.password-error {
 
-    color: #1677ff;
+    display: none;
 
-    font-size: 30px;
+    color: #ff6868;
 
-    margin-bottom: 15px;
+    font-size: 11px;
+
+    margin-top: 12px;
 
 }
 
 
-/* =====================================================
-   FOOTER
-===================================================== */
+/* =========================================
+   LOADING
+========================================= */
 
-footer {
+.loading-state {
 
-    padding: 40px 7%;
+    padding: 50px;
 
-    background: #020407;
+    text-align: center;
 
-    border-top: 1px solid #193b59;
+    color: #54738b;
 
-    color: #526a7c;
-
-    font-size: 9px;
+    font-size: 11px;
 
     letter-spacing: 2px;
 
-    line-height: 1.7;
-
 }
 
 
-/* =====================================================
-   MOBILE
-===================================================== */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
-@media (max-width: 850px) {
+@media (max-width: 700px) {
 
     header {
 
-        flex-direction: column;
-
-        align-items: flex-start;
+        padding: 20px;
 
     }
 
-    nav {
-
-        justify-content: flex-start;
-
-    }
-
-    #relations {
-
-        grid-template-columns: 1fr;
-
-    }
-
-    .database-bar {
+    .header-top {
 
         flex-direction: column;
 
@@ -898,28 +885,25 @@ footer {
 
     }
 
-}
+    .page-heading {
 
+        flex-direction: column;
 
-@media (max-width: 500px) {
+        align-items: flex-start;
 
-    .page-header h1 {
+    }
 
-        font-size: 38px;
+    .entry-header {
 
-        letter-spacing: 3px;
+        flex-direction: column;
+
+        align-items: flex-start;
 
     }
 
     .container {
 
-        width: 92%;
-
-    }
-
-    .page-header {
-
-        width: 92%;
+        width: 94%;
 
     }
 
@@ -933,130 +917,148 @@ footer {
 <body>
 
 
-<div class="top-line"></div>
+<!-- =========================================
+     FAKE ACCESS SCREEN
+     ANYTHING WORKS
+========================================= -->
+
+<div id="access-screen">
+
+    <div class="access-box">
+
+        <div class="access-logo">
+            SCP FOUNDATION // SITE-66
+        </div>
+
+        <h1>
+            JOURNAL DATABASE
+        </h1>
+
+        <p>
+            THIS TERMINAL IS RESTRICTED TO FOUNDATION
+            PERSONNEL. ENTER YOUR ACCESS CREDENTIALS
+            TO CONTINUE.
+        </p>
+
+        <input
+            type="text"
+            id="access-input"
+            placeholder="ENTER ACCESS CODE"
+            autocomplete="off"
+        >
+
+        <button onclick="enterJournal()">
+            ACCESS JOURNAL
+        </button>
+
+    </div>
+
+</div>
 
 
-<!-- =====================================================
-     HEADER
-===================================================== -->
+<!-- =========================================
+     MAIN JOURNAL PAGE
+========================================= -->
+
+<div id="journal-page">
+
 
 <header>
 
-    <div class="site-name">
+    <div class="header-top">
 
-        <h1>SITE-66</h1>
+        <div>
 
-        <p>FOUNDATION SECURE NETWORK</p>
+            <div class="site-title">
+                SITE-66 FOUNDATION DATABASE
+            </div>
+
+            <div class="site-subtitle">
+                PERSONNEL JOURNAL ARCHIVE
+            </div>
+
+        </div>
+
+        <div class="status">
+            ● DATABASE ONLINE
+        </div>
 
     </div>
 
 
     <nav>
 
-        <a href="home.html">HOME</a>
+        <a href="home.html">
+            HOME
+        </a>
 
-        <a href="personnel.html">PERSONNEL</a>
+        <a href="personnel.html">
+            PERSONNEL
+        </a>
 
-        <a href="records.html">RECORDS</a>
+        <a href="records.html">
+            RECORDS
+        </a>
 
-        <a href="archives.html">ARCHIVES</a>
+        <a href="archives.html">
+            ARCHIVES
+        </a>
 
-        <a href="journal.html">JOURNAL</a>
+        <a href="journal.html" class="active">
+            JOURNAL
+        </a>
 
-        <a href="playlist.html">PLAYLIST</a>
+        <a href="playlist.html">
+            PLAYLIST
+        </a>
 
-        <a href="relations.html">RELATIONS</a>
+        <a href="relations.html">
+            RELATIONS
+        </a>
 
-        <a href="profile.html">PROFILE</a>
+        <a href="profile.html">
+            PROFILE
+        </a>
 
     </nav>
 
 </header>
 
 
-<!-- =====================================================
-     PAGE HEADER
-===================================================== -->
-
-<section class="page-header">
-
-    <div class="page-label">
-
-        SITE-66 //
-        PERSONNEL DATABASE //
-        RELATIONS
-
-    </div>
-
-
-    <h1>
-
-        RELATIONS
-
-    </h1>
-
-
-    <p>
-
-        Personnel and organizational relationships
-        associated with Connor Redmen, codename
-        "Mercer."
-
-        <br><br>
-
-        DATABASE STATUS:
-
-        <strong style="color:#32d46b;">
-
-            ONLINE
-
-        </strong>
-
-    </p>
-
-</section>
-
-
-<!-- =====================================================
-     MAIN
-===================================================== -->
-
 <main class="container">
 
 
-    <div class="database-bar">
+    <div class="page-heading">
 
-        <div class="database-status">
+        <div>
 
-            FIRESTORE DATABASE //
+            <h1>
+                JOURNAL
+            </h1>
 
-            <span>CONNECTED</span>
-
-            //
-
-            RELATIONS COLLECTION
+            <p>
+                PERSONNEL JOURNAL // SITE-66
+            </p>
 
         </div>
 
 
         <button
             class="add-button"
-            onclick="openPassword('add')"
+            onclick="requestPassword('add')"
         >
 
-            + ADD RELATION
+            + ADD JOURNAL ENTRY
 
         </button>
 
     </div>
 
 
-    <div id="relations">
+    <div id="entries-container">
 
-        <div class="empty">
-
-            CONNECTING TO DATABASE...
-
+        <div class="loading-state">
+            CONNECTING TO JOURNAL DATABASE...
         </div>
 
     </div>
@@ -1064,453 +1066,222 @@ footer {
 
 </main>
 
+</div>
 
-<!-- =====================================================
+
+<!-- =========================================
      PASSWORD MODAL
-===================================================== -->
+     REAL PASSWORD ONLY
+========================================= -->
 
 <div
     class="modal"
-    id="passwordModal"
+    id="password-modal"
 >
 
     <div class="modal-box">
 
+        <h2>
+            SECURITY VERIFICATION
+        </h2>
 
-        <div class="lock-icon">
+        <div class="password-warning">
 
-            🔒
+            AUTHORIZED PERSONNEL ONLY.<br>
+            ENTER THE REQUIRED SECURITY CODE
+            TO MODIFY THIS DATABASE.
 
         </div>
 
 
-        <h2>
+        <div class="form-group">
 
-            ACCESS REQUIRED
+            <label>
+                SECURITY CODE
+            </label>
 
+            <input
+                type="password"
+                id="security-password"
+                placeholder="ENTER SECURITY CODE"
+                autocomplete="off"
+                onkeydown="if(event.key === 'Enter') checkSecurityPassword()"
+            >
+
+            <div
+                class="password-error"
+                id="password-error"
+            >
+                ACCESS DENIED — INVALID SECURITY CODE.
+            </div>
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button
+                class="modal-button"
+                onclick="closePasswordModal()"
+            >
+                CANCEL
+            </button>
+
+            <button
+                class="modal-button primary-button"
+                onclick="checkSecurityPassword()"
+            >
+                VERIFY
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     ADD / EDIT MODAL
+========================================= -->
+
+<div
+    class="modal"
+    id="entry-modal"
+>
+
+    <div class="modal-box">
+
+        <h2 id="entry-modal-title">
+            ADD JOURNAL ENTRY
         </h2>
 
 
-        <p class="password-warning">
+        <div class="form-group">
 
-            Administrative access is required to
-            modify the Site-66 Relations Database.
+            <label>
+                DATE
+            </label>
 
-            <br><br>
+            <input
+                type="text"
+                id="entry-date"
+                placeholder="YYYY-MM-DD"
+            >
 
-            Enter the authorization password
-            to continue.
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                ENTRY TITLE
+            </label>
+
+            <input
+                type="text"
+                id="entry-title"
+                placeholder="ENTER ENTRY TITLE"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                MOOD / STATUS
+            </label>
+
+            <input
+                type="text"
+                id="entry-mood"
+                placeholder="EX: CALM / ANGRY / TIRED / CONFUSED"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                JOURNAL ENTRY
+            </label>
+
+            <textarea
+                id="entry-text"
+                placeholder="ENTER JOURNAL ENTRY..."
+            ></textarea>
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button
+                class="modal-button"
+                onclick="closeEntryModal()"
+            >
+                CANCEL
+            </button>
+
+            <button
+                class="modal-button primary-button"
+                onclick="saveEntry()"
+            >
+                SAVE ENTRY
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     DELETE MODAL
+========================================= -->
+
+<div
+    class="modal"
+    id="delete-modal"
+>
+
+    <div class="modal-box">
+
+        <h2>
+            DELETE JOURNAL ENTRY
+        </h2>
+
+        <p style="color:#8aa1b3;font-size:12px;line-height:1.7;">
+
+            Are you sure you want to permanently
+            delete this journal entry?
 
         </p>
-
-
-        <label
-            class="modal-label"
-            for="passwordInput"
-        >
-
-            PASSWORD
-
-        </label>
-
-
-        <input
-            type="password"
-            id="passwordInput"
-            class="modal-input"
-            placeholder="ENTER PASSWORD"
-            autocomplete="off"
-        >
-
-
-        <div
-            id="passwordMessage"
-            class="message"
-        ></div>
-
-
-        <div class="modal-buttons">
-
-            <button
-                class="save"
-                onclick="checkPassword()"
-            >
-
-                AUTHORIZE
-
-            </button>
-
-
-            <button
-                class="cancel"
-                onclick="closePassword()"
-            >
-
-                CANCEL
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- =====================================================
-     ADD RELATION MODAL
-===================================================== -->
-
-<div
-    class="modal"
-    id="addModal"
->
-
-    <div class="modal-box">
-
-
-        <h2>
-
-            ADD RELATION
-
-        </h2>
-
-
-        <label
-            class="modal-label"
-            for="name"
-        >
-
-            PERSON / ORGANIZATION
-
-        </label>
-
-
-        <input
-            id="name"
-            class="modal-input"
-            type="text"
-            placeholder="ENTER NAME"
-        >
-
-
-        <label
-            class="modal-label"
-            for="branch"
-        >
-
-            BRANCH
-
-        </label>
-
-
-        <select
-            id="branch"
-            class="modal-select"
-        >
-
-            <option value="">
-                SELECT BRANCH
-            </option>
-
-            <option value="GENSEC">
-                GENSEC
-            </option>
-
-            <option value="Internal Affairs">
-                INTERNAL AFFAIRS
-            </option>
-
-            <option value="XI-8">
-                XI-8
-            </option>
-
-            <option value="Nu-7">
-                NU-7
-            </option>
-
-            <option value="Medical">
-                MEDICAL
-            </option>
-
-            <option value="Research">
-                RESEARCH
-            </option>
-
-            <option value="Site Staff">
-                SITE STAFF
-            </option>
-
-            <option value="Site Command">
-                SITE COMMAND
-            </option>
-
-            <option value="NTF">
-                NTF
-            </option>
-
-            <option value="Other">
-                OTHER
-            </option>
-
-        </select>
-
-
-        <label
-            class="modal-label"
-            for="rank"
-        >
-
-            RANK / POSITION
-
-        </label>
-
-
-        <input
-            id="rank"
-            class="modal-input"
-            type="text"
-            placeholder="ENTER RANK OR POSITION"
-        >
-
-
-        <label
-            class="modal-label"
-            for="relationType"
-        >
-
-            RELATION
-
-        </label>
-
-
-        <select
-            id="relationType"
-            class="modal-select"
-        >
-
-            <option value="">
-                SELECT RELATION
-            </option>
-
-            <option value="Friend">
-                FRIEND
-            </option>
-
-            <option value="Close Friend">
-                CLOSE FRIEND
-            </option>
-
-            <option value="Coworker">
-                COWORKER
-            </option>
-
-            <option value="Supervisor">
-                SUPERVISOR
-            </option>
-
-            <option value="Subordinate">
-                SUBORDINATE
-            </option>
-
-            <option value="Family">
-                FAMILY
-            </option>
-
-            <option value="Acquaintance">
-                ACQUAINTANCE
-            </option>
-
-            <option value="Professional">
-                PROFESSIONAL
-            </option>
-
-            <option value="Rival">
-                RIVAL
-            </option>
-
-            <option value="Unknown">
-                UNKNOWN
-            </option>
-
-            <option value="Other">
-                OTHER
-            </option>
-
-        </select>
-
-
-        <label
-            class="modal-label"
-            for="status"
-        >
-
-            STATUS
-
-        </label>
-
-
-        <select
-            id="status"
-            class="modal-select"
-        >
-
-            <option value="">
-                SELECT STATUS
-            </option>
-
-            <option value="Active">
-                ACTIVE
-            </option>
-
-            <option value="Non-Active">
-                NON-ACTIVE
-            </option>
-
-            <option value="Unknown">
-                UNKNOWN
-            </option>
-
-            <option value="Deceased">
-                DECEASED
-            </option>
-
-            <option value="Missing">
-                MISSING
-            </option>
-
-            <option value="Retired">
-                RETIRED
-            </option>
-
-            <option value="Suspended">
-                SUSPENDED
-            </option>
-
-        </select>
-
-
-        <label
-            class="modal-label"
-            for="notes"
-        >
-
-            NOTES
-
-        </label>
-
-
-        <textarea
-            id="notes"
-            class="modal-textarea"
-            placeholder="ENTER ADDITIONAL INFORMATION"
-        ></textarea>
-
-
-        <div
-            id="addMessage"
-            class="message"
-        ></div>
-
-
-        <div class="modal-buttons">
-
-            <button
-                class="save"
-                onclick="addRelation()"
-            >
-
-                SAVE RELATION
-
-            </button>
-
-
-            <button
-                class="cancel"
-                onclick="closeAdd()"
-            >
-
-                CANCEL
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- =====================================================
-     DELETE CONFIRMATION MODAL
-===================================================== -->
-
-<div
-    class="modal"
-    id="deleteModal"
->
-
-    <div class="modal-box">
-
-
-        <h2>
-
-            DELETE RELATION
-
-        </h2>
-
 
         <p
-            style="
-                color:#9bbbd6;
-                font-size:11px;
-                line-height:1.8;
-            "
-        >
-
-            You are about to permanently remove:
-
-            <br><br>
-
-
-            <strong
-                id="deleteName"
-                style="color:white;"
-            ></strong>
-
-
-            <br><br>
-
-            This action cannot be undone.
-
-        </p>
-
-
-        <div
-            id="deleteMessage"
-            class="message"
-        ></div>
+            id="delete-entry-name"
+            style="color:white;font-size:13px;margin-top:20px;"
+        ></p>
 
 
         <div class="modal-buttons">
 
             <button
-                class="delete-confirm"
-                onclick="confirmDelete()"
+                class="modal-button"
+                onclick="closeDeleteModal()"
             >
-
-                DELETE
-
+                CANCEL
             </button>
 
-
             <button
-                class="cancel"
-                onclick="closeDelete()"
+                class="modal-button"
+                onclick="deleteEntry()"
+                style="border-color:#8c3b3b;color:#ff9999;"
             >
-
-                CANCEL
-
+                DELETE ENTRY
             </button>
 
         </div>
@@ -1520,33 +1291,34 @@ footer {
 </div>
 
 
-<!-- =====================================================
+<!-- =========================================
      FIREBASE
-===================================================== -->
+========================================= -->
 
 <script type="module">
 
 import {
     initializeApp
 }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
 
 
 import {
     getFirestore,
     collection,
     addDoc,
+    updateDoc,
     deleteDoc,
     doc,
     onSnapshot,
     serverTimestamp
 }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
 
-/* =====================================================
+/* =========================================
    FIREBASE CONFIG
-===================================================== */
+========================================= */
 
 const firebaseConfig = {
 
@@ -1574,541 +1346,637 @@ const firebaseConfig = {
 };
 
 
-/* =====================================================
-   INITIALIZE FIREBASE
-===================================================== */
-
 const app =
-    initializeApp(
-        firebaseConfig
-    );
+    initializeApp(firebaseConfig);
 
 
 const db =
-    getFirestore(
-        app
-    );
+    getFirestore(app);
 
 
-const relationsCollection =
-    collection(
-        db,
-        "relations"
-    );
+const journalCollection =
+    collection(db, "journal");
 
 
-/* =====================================================
-   DELETE STATE
-===================================================== */
+/* =========================================
+   REAL EDIT PASSWORD
+========================================= */
 
-/*
-   This variable stores the Firebase document ID
-   of the EXACT relation the user selected.
-*/
-
-let deleteRelationID = null;
+const EDIT_PASSWORD =
+    "Mercer66";
 
 
-/* =====================================================
-   STATUS CLASS
-===================================================== */
+/* =========================================
+   VARIABLES
+========================================= */
 
-function getStatusClass(status) {
+let journalEntries = [];
 
-    switch (
-        String(status)
-            .toUpperCase()
-            .replace(/[\s-]/g, "")
+let currentAction = null;
+
+let editingEntryID = null;
+
+let deletingEntryID = null;
+
+
+/* =========================================
+   FAKE ACCESS SCREEN
+   ANYTHING WORKS
+========================================= */
+
+window.enterJournal = function() {
+
+    const input =
+        document.getElementById("access-input");
+
+    /*
+       The access screen is ONLY for appearance.
+       Any text works.
+    */
+
+    if (
+        input.value.trim() === ""
     ) {
 
-        case "ACTIVE":
+        /*
+           If they leave it completely empty,
+           just let them know they need to type
+           something.
+        */
 
-            return "status-active";
+        input.focus();
 
-
-        case "NONACTIVE":
-
-            return "status-nonactive";
-
-
-        case "DECEASED":
-
-            return "status-deceased";
-
-
-        case "MISSING":
-
-            return "status-missing";
-
-
-        case "RETIRED":
-
-            return "status-retired";
-
-
-        case "SUSPENDED":
-
-            return "status-suspended";
-
-
-        default:
-
-            return "status-unknown";
+        return;
 
     }
 
-}
+
+    document.getElementById(
+        "access-screen"
+    ).style.display = "none";
 
 
-/* =====================================================
-   DISPLAY RELATIONS
-===================================================== */
+    document.getElementById(
+        "journal-page"
+    ).style.display = "block";
 
-onSnapshot(
 
-    relationsCollection,
+    loadJournal();
 
-    function(snapshot) {
+};
 
-        const container =
-            document.getElementById(
-                "relations"
+
+/* =========================================
+   ENTER KEY FOR FAKE ACCESS SCREEN
+========================================= */
+
+document
+    .getElementById("access-input")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            enterJournal();
+
+        }
+
+    });
+
+
+/* =========================================
+   LOAD JOURNAL
+========================================= */
+
+function loadJournal() {
+
+    onSnapshot(
+        journalCollection,
+        function(snapshot) {
+
+            journalEntries = [];
+
+            snapshot.forEach(function(docSnapshot) {
+
+                journalEntries.push({
+
+                    id: docSnapshot.id,
+
+                    ...docSnapshot.data()
+
+                });
+
+            });
+
+
+            /*
+               Newest entries first.
+            */
+
+            journalEntries.sort(function(a, b) {
+
+                const aTime =
+                    a.createdAt?.seconds || 0;
+
+                const bTime =
+                    b.createdAt?.seconds || 0;
+
+                return bTime - aTime;
+
+            });
+
+
+            displayEntries();
+
+        },
+
+        function(error) {
+
+            console.error(
+                "Firestore error:",
+                error
             );
 
 
-        container.innerHTML = "";
+            document.getElementById(
+                "entries-container"
+            ).innerHTML = `
 
+                <div class="empty-state">
 
-        if (snapshot.empty) {
+                    DATABASE CONNECTION FAILED.<br><br>
 
-            container.innerHTML = `
-
-                <div class="empty">
-
-                    NO RELATIONS HAVE BEEN
-                    ENTERED INTO THE DATABASE.
+                    CHECK FIRESTORE RULES.
 
                 </div>
 
             `;
 
-            return;
-
         }
 
+    );
 
-        snapshot.forEach(
+}
 
-            function(docSnapshot) {
 
-                const data =
-                    docSnapshot.data();
+/* =========================================
+   DISPLAY ENTRIES
+========================================= */
 
+function displayEntries() {
 
-                const status =
-                    data.status ||
-                    "UNKNOWN";
-
-
-                const card =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                card.className =
-                    "relation";
-
-
-                /* =====================================
-                   BRANCH
-                ===================================== */
-
-                const branch =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                branch.className =
-                    "relation-branch";
-
-
-                branch.textContent =
-                    data.branch ||
-                    "UNSPECIFIED";
-
-
-                /* =====================================
-                   NAME
-                ===================================== */
-
-                const name =
-                    document.createElement(
-                        "h2"
-                    );
-
-
-                name.className =
-                    "relation-name";
-
-
-                name.textContent =
-                    data.name ||
-                    "UNKNOWN";
-
-
-                /* =====================================
-                   RANK
-                ===================================== */
-
-                const rank =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                rank.className =
-                    "relation-rank";
-
-
-                rank.textContent =
-                    data.rank ||
-                    "POSITION UNKNOWN";
-
-
-                /* =====================================
-                   INFORMATION
-                ===================================== */
-
-                const information =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                information.className =
-                    "relation-status";
-
-
-                const statusLabel =
-                    document.createElement(
-                        "strong"
-                    );
-
-
-                statusLabel.textContent =
-                    "STATUS: ";
-
-
-                const statusSpan =
-                    document.createElement(
-                        "span"
-                    );
-
-
-                statusSpan.className =
-                    getStatusClass(
-                        status
-                    );
-
-
-                statusSpan.textContent =
-                    status;
-
-
-                const relationLabel =
-                    document.createElement(
-                        "strong"
-                    );
-
-
-                relationLabel.textContent =
-                    "RELATION: ";
-
-
-                information.appendChild(
-                    statusLabel
-                );
-
-
-                information.appendChild(
-                    statusSpan
-                );
-
-
-                information.appendChild(
-                    document.createElement(
-                        "br"
-                    )
-                );
-
-
-                information.appendChild(
-                    document.createElement(
-                        "br"
-                    )
-                );
-
-
-                information.appendChild(
-                    relationLabel
-                );
-
-
-                information.appendChild(
-
-                    document.createTextNode(
-
-                        data.relationType ||
-                        "UNSPECIFIED"
-
-                    )
-
-                );
-
-
-                information.appendChild(
-                    document.createElement(
-                        "br"
-                    )
-                );
-
-
-                information.appendChild(
-                    document.createElement(
-                        "br"
-                    )
-                );
-
-
-                information.appendChild(
-
-                    document.createTextNode(
-
-                        data.notes ||
-                        "No additional notes."
-
-                    )
-
-                );
-
-
-                /* =====================================
-                   DELETE BUTTON
-                ===================================== */
-
-                const deleteButton =
-                    document.createElement(
-                        "button"
-                    );
-
-
-                deleteButton.className =
-                    "delete-button";
-
-
-                deleteButton.textContent =
-                    "DELETE RELATION";
-
-
-                /*
-                   THIS IS IMPORTANT.
-
-                   docSnapshot.id is the actual Firebase
-                   document ID for THIS person's relation.
-
-                   We send that ID into the password system.
-                */
-
-                deleteButton.onclick =
-                    function() {
-
-                        openPassword(
-
-                            "delete",
-
-                            docSnapshot.id,
-
-                            data.name ||
-                            "UNKNOWN"
-
-                        );
-
-                    };
-
-
-                /* =====================================
-                   ADD EVERYTHING TO CARD
-                ===================================== */
-
-                card.appendChild(
-                    branch
-                );
-
-
-                card.appendChild(
-                    name
-                );
-
-
-                card.appendChild(
-                    rank
-                );
-
-
-                card.appendChild(
-                    information
-                );
-
-
-                card.appendChild(
-                    deleteButton
-                );
-
-
-                container.appendChild(
-                    card
-                );
-
-            }
-
-        );
-
-    },
-
-    function(error) {
-
-        console.error(
-            "Firebase error:",
-            error
-        );
-
-
+    const container =
         document.getElementById(
-            "relations"
-        ).innerHTML = `
+            "entries-container"
+        );
 
-            <div class="empty">
 
-                DATABASE CONNECTION ERROR.
+    if (journalEntries.length === 0) {
 
-                <br><br>
+        container.innerHTML = `
 
-                CHECK FIRESTORE RULES.
+            <div class="empty-state">
+
+                NO JOURNAL ENTRIES FOUND.
 
             </div>
 
         `;
 
+        return;
+
     }
 
-);
+
+    container.innerHTML = "";
 
 
-/* =====================================================
-   ADD RELATION
-===================================================== */
+    journalEntries.forEach(function(entry) {
 
-window.addRelation =
-async function() {
-
-    const name =
-        document
-            .getElementById(
-                "name"
-            )
-            .value
-            .trim();
+        const article =
+            document.createElement("article");
 
 
-    const branch =
-        document
-            .getElementById(
-                "branch"
-            )
-            .value;
+        article.className =
+            "journal-entry";
 
 
-    const rank =
-        document
-            .getElementById(
-                "rank"
-            )
-            .value
-            .trim();
+        const safeTitle =
+            escapeHTML(
+                entry.title || "UNTITLED ENTRY"
+            );
 
 
-    const relationType =
-        document
-            .getElementById(
-                "relationType"
-            )
-            .value;
+        const safeDate =
+            escapeHTML(
+                entry.date || "UNKNOWN DATE"
+            );
 
 
-    const status =
-        document
-            .getElementById(
-                "status"
-            )
-            .value;
+        const safeMood =
+            escapeHTML(
+                entry.mood || "UNKNOWN"
+            );
 
 
-    const notes =
-        document
-            .getElementById(
-                "notes"
-            )
-            .value
-            .trim();
+        const safeText =
+            escapeHTML(
+                entry.text || ""
+            );
 
 
-    const message =
+        article.innerHTML = `
+
+            <div class="entry-header">
+
+                <div class="entry-title">
+
+                    ${safeTitle}
+
+                </div>
+
+                <div class="entry-date">
+
+                    ${safeDate}
+
+                </div>
+
+            </div>
+
+
+            <div class="entry-body">
+
+                <div class="entry-meta">
+
+                    <div class="meta-item">
+
+                        MOOD:
+                        <span>${safeMood}</span>
+
+                    </div>
+
+                    <div class="meta-item">
+
+                        PERSONNEL:
+                        <span>CONNOR REDMEN</span>
+
+                    </div>
+
+                    <div class="meta-item">
+
+                        CODENAME:
+                        <span>MERCER</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="entry-text">
+
+                    ${safeText}
+
+                </div>
+
+            </div>
+
+
+            <div class="entry-actions">
+
+                <button
+                    class="action-button"
+                    onclick="requestPassword('edit', '${entry.id}')"
+                >
+
+                    EDIT
+
+                </button>
+
+
+                <button
+                    class="action-button delete-button"
+                    onclick="requestPassword('delete', '${entry.id}')"
+                >
+
+                    DELETE
+
+                </button>
+
+            </div>
+
+        `;
+
+
+        container.appendChild(article);
+
+    });
+
+}
+
+
+/* =========================================
+   PASSWORD REQUEST
+========================================= */
+
+window.requestPassword = function(
+    action,
+    entryID = null
+) {
+
+    currentAction = action;
+
+    editingEntryID = null;
+
+    deletingEntryID = null;
+
+
+    if (action === "edit") {
+
+        editingEntryID = entryID;
+
+    }
+
+
+    if (action === "delete") {
+
+        deletingEntryID = entryID;
+
+    }
+
+
+    document.getElementById(
+        "security-password"
+    ).value = "";
+
+
+    document.getElementById(
+        "password-error"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "password-modal"
+    ).style.display = "flex";
+
+
+    setTimeout(function() {
+
         document.getElementById(
-            "addMessage"
+            "security-password"
+        ).focus();
+
+    }, 100);
+
+};
+
+
+/* =========================================
+   CHECK REAL PASSWORD
+========================================= */
+
+window.checkSecurityPassword = function() {
+
+    const password =
+        document.getElementById(
+            "security-password"
+        ).value;
+
+
+    if (password !== EDIT_PASSWORD) {
+
+        document.getElementById(
+            "password-error"
+        ).style.display = "block";
+
+
+        document.getElementById(
+            "security-password"
+        ).select();
+
+
+        return;
+
+    }
+
+
+    /*
+       Correct password.
+       Close password modal.
+    */
+
+    document.getElementById(
+        "password-modal"
+    ).style.display = "none";
+
+
+    /*
+       Determine what the user wanted.
+    */
+
+    if (currentAction === "add") {
+
+        openAddEntry();
+
+    }
+
+
+    else if (currentAction === "edit") {
+
+        openEditEntry(
+            editingEntryID
         );
 
-
-    if (!name) {
-
-        message.className =
-            "message error";
+    }
 
 
-        message.textContent =
-            "PERSON / ORGANIZATION IS REQUIRED.";
+    else if (currentAction === "delete") {
 
+        openDeleteModal(
+            deletingEntryID
+        );
+
+    }
+
+};
+
+
+/* =========================================
+   CLOSE PASSWORD MODAL
+========================================= */
+
+window.closePasswordModal = function() {
+
+    document.getElementById(
+        "password-modal"
+    ).style.display = "none";
+
+
+    currentAction = null;
+
+    editingEntryID = null;
+
+    deletingEntryID = null;
+
+};
+
+
+/* =========================================
+   OPEN ADD ENTRY
+========================================= */
+
+function openAddEntry() {
+
+    document.getElementById(
+        "entry-modal-title"
+    ).textContent =
+        "ADD JOURNAL ENTRY";
+
+
+    document.getElementById(
+        "entry-date"
+    ).value = "";
+
+
+    document.getElementById(
+        "entry-title"
+    ).value = "";
+
+
+    document.getElementById(
+        "entry-mood"
+    ).value = "";
+
+
+    document.getElementById(
+        "entry-text"
+    ).value = "";
+
+
+    editingEntryID = null;
+
+
+    document.getElementById(
+        "entry-modal"
+    ).style.display = "flex";
+
+}
+
+
+/* =========================================
+   OPEN EDIT ENTRY
+========================================= */
+
+function openEditEntry(id) {
+
+    const entry =
+        journalEntries.find(function(item) {
+
+            return item.id === id;
+
+        });
+
+
+    if (!entry) {
+
+        alert(
+            "Journal entry could not be found."
+        );
 
         return;
 
     }
 
 
-    if (!branch) {
-
-        message.className =
-            "message error";
+    editingEntryID = id;
 
 
-        message.textContent =
-            "PLEASE SELECT A BRANCH.";
+    document.getElementById(
+        "entry-modal-title"
+    ).textContent =
+        "EDIT JOURNAL ENTRY";
 
 
-        return;
-
-    }
-
-
-    if (!status) {
-
-        message.className =
-            "message error";
+    document.getElementById(
+        "entry-date"
+    ).value =
+        entry.date || "";
 
 
-        message.textContent =
-            "PLEASE SELECT A STATUS.";
+    document.getElementById(
+        "entry-title"
+    ).value =
+        entry.title || "";
 
+
+    document.getElementById(
+        "entry-mood"
+    ).value =
+        entry.mood || "";
+
+
+    document.getElementById(
+        "entry-text"
+    ).value =
+        entry.text || "";
+
+
+    document.getElementById(
+        "entry-modal"
+    ).style.display = "flex";
+
+}
+
+
+/* =========================================
+   CLOSE ENTRY MODAL
+========================================= */
+
+window.closeEntryModal = function() {
+
+    document.getElementById(
+        "entry-modal"
+    ).style.display = "none";
+
+
+    editingEntryID = null;
+
+};
+
+
+/* =========================================
+   SAVE ENTRY
+========================================= */
+
+window.saveEntry = async function() {
+
+    const date =
+        document.getElementById(
+            "entry-date"
+        ).value.trim();
+
+
+    const title =
+        document.getElementById(
+            "entry-title"
+        ).value.trim();
+
+
+    const mood =
+        document.getElementById(
+            "entry-mood"
+        ).value.trim();
+
+
+    const text =
+        document.getElementById(
+            "entry-text"
+        ).value.trim();
+
+
+    if (!title || !text) {
+
+        alert(
+            "ENTRY TITLE AND JOURNAL ENTRY ARE REQUIRED."
+        );
 
         return;
 
@@ -2117,153 +1985,156 @@ async function() {
 
     try {
 
-        await addDoc(
 
-            relationsCollection,
+        if (editingEntryID) {
 
-            {
+            /*
+               EDIT EXISTING ENTRY
+            */
 
-                name:
-                    name,
+            await updateDoc(
 
-                branch:
-                    branch,
+                doc(
+                    db,
+                    "journal",
+                    editingEntryID
+                ),
 
-                rank:
-                    rank,
+                {
 
-                relationType:
-                    relationType,
+                    date: date,
 
-                status:
-                    status,
+                    title: title,
 
-                notes:
-                    notes,
+                    mood: mood,
 
-                createdAt:
-                    serverTimestamp()
+                    text: text,
 
-            }
+                    updatedAt:
+                        serverTimestamp()
 
-        );
+                }
 
-
-        message.className =
-            "message success";
+            );
 
 
-        message.textContent =
-            "RELATION SAVED.";
+        }
 
 
-        document.getElementById(
-            "name"
-        ).value = "";
+        else {
+
+            /*
+               ADD NEW ENTRY
+            */
+
+            await addDoc(
+
+                journalCollection,
+
+                {
+
+                    date: date,
+
+                    title: title,
+
+                    mood: mood,
+
+                    text: text,
+
+                    createdAt:
+                        serverTimestamp(),
+
+                    updatedAt:
+                        serverTimestamp()
+
+                }
+
+            );
+
+        }
 
 
-        document.getElementById(
-            "branch"
-        ).value = "";
-
-
-        document.getElementById(
-            "rank"
-        ).value = "";
-
-
-        document.getElementById(
-            "relationType"
-        ).value = "";
-
-
-        document.getElementById(
-            "status"
-        ).value = "";
-
-
-        document.getElementById(
-            "notes"
-        ).value = "";
-
-
-        setTimeout(
-
-            function() {
-
-                closeAdd();
-
-            },
-
-            900
-
-        );
+        closeEntryModal();
 
 
     }
 
-    catch(error) {
+    catch (error) {
 
         console.error(
+            "SAVE ERROR:",
             error
         );
 
 
-        message.className =
-            "message error";
-
-
-        message.textContent =
-            "DATABASE ERROR. CHECK FIRESTORE RULES.";
+        alert(
+            "SAVE FAILED. CHECK FIRESTORE RULES."
+        );
 
     }
 
 };
 
 
-/* =====================================================
-   DELETE RELATION
-===================================================== */
+/* =========================================
+   OPEN DELETE MODAL
+========================================= */
 
-window.confirmDelete =
-async function() {
+function openDeleteModal(id) {
 
-    /*
-       Make a copy of the ID.
-
-       This prevents the ID from being accidentally
-       cleared while the Firebase operation is running.
-    */
-
-    const idToDelete =
-        deleteRelationID;
+    deletingEntryID = id;
 
 
-    if (!idToDelete) {
+    const entry =
+        journalEntries.find(function(item) {
 
-        const message =
-            document.getElementById(
-                "deleteMessage"
-            );
+            return item.id === id;
 
-
-        message.className =
-            "message error";
+        });
 
 
-        message.textContent =
-            "NO RELATION WAS SELECTED.";
+    document.getElementById(
+        "delete-entry-name"
+    ).textContent =
+        entry
+            ? entry.title
+            : "UNKNOWN ENTRY";
 
+
+    document.getElementById(
+        "delete-modal"
+    ).style.display = "flex";
+
+}
+
+
+/* =========================================
+   CLOSE DELETE MODAL
+========================================= */
+
+window.closeDeleteModal = function() {
+
+    document.getElementById(
+        "delete-modal"
+    ).style.display = "none";
+
+
+    deletingEntryID = null;
+
+};
+
+
+/* =========================================
+   DELETE ENTRY
+========================================= */
+
+window.deleteEntry = async function() {
+
+    if (!deletingEntryID) {
 
         return;
 
     }
-
-
-    const message =
-        document.getElementById(
-            "deleteMessage"
-        );
 
 
     try {
@@ -2271,51 +2142,19 @@ async function() {
         await deleteDoc(
 
             doc(
-
                 db,
-
-                "relations",
-
-                idToDelete
-
+                "journal",
+                deletingEntryID
             )
 
         );
 
 
-        message.className =
-            "message success";
-
-
-        message.textContent =
-            "RELATION DELETED.";
-
-
-        /*
-           Clear the ID only AFTER Firebase
-           successfully deletes the document.
-        */
-
-        deleteRelationID =
-            null;
-
-
-        setTimeout(
-
-            function() {
-
-                closeDelete();
-
-            },
-
-            800
-
-        );
-
+        closeDeleteModal();
 
     }
 
-    catch(error) {
+    catch (error) {
 
         console.error(
             "DELETE ERROR:",
@@ -2323,492 +2162,86 @@ async function() {
         );
 
 
-        message.className =
-            "message error";
-
-
-        message.textContent =
-            "DELETE FAILED: " +
-            error.message;
+        alert(
+            "DELETE FAILED. CHECK FIRESTORE RULES."
+        );
 
     }
 
 };
 
 
-/* =====================================================
-   PASSWORD
-===================================================== */
+/* =========================================
+   ESCAPE HTML
+========================================= */
 
-/*
-   YOUR PASSWORD
-*/
+function escapeHTML(value) {
 
-const ADD_PASSWORD =
-    "Mercer66";
+    return String(value)
 
+        .replace(/&/g, "&amp;")
 
-/*
-   These variables remember what the password
-   was being used for.
-*/
+        .replace(/</g, "&lt;")
 
-let passwordAction =
-    "add";
+        .replace(/>/g, "&gt;")
 
+        .replace(/"/g, "&quot;")
 
-let passwordDeleteID =
-    null;
+        .replace(/'/g, "&#039;");
 
+}
 
-let passwordDeleteName =
-    "";
 
+/* =========================================
+   CLOSE MODALS WHEN CLICKING OUTSIDE
+========================================= */
 
-/* =====================================================
-   OPEN PASSWORD
-===================================================== */
+window.addEventListener(
+    "click",
+    function(event) {
 
-window.openPassword =
-function(
-
-    action,
-
-    deleteID = null,
-
-    deleteName = ""
-
-) {
-
-    /*
-       Remember the action.
-    */
-
-    passwordAction =
-        action;
-
-
-    /*
-       Remember the exact Firebase document ID.
-    */
-
-    passwordDeleteID =
-        deleteID;
-
-
-    /*
-       Remember the person's name.
-    */
-
-    passwordDeleteName =
-        deleteName;
-
-
-    /*
-       Open password window.
-    */
-
-    document
-        .getElementById(
-            "passwordModal"
-        )
-        .classList.add(
-            "show"
-        );
-
-
-    document
-        .getElementById(
-            "passwordInput"
-        )
-        .value = "";
-
-
-    document
-        .getElementById(
-            "passwordMessage"
-        )
-        .textContent = "";
-
-
-    document
-        .getElementById(
-            "passwordInput"
-        )
-        .focus();
-
-};
-
-
-/* =====================================================
-   CLOSE PASSWORD
-===================================================== */
-
-window.closePassword =
-function() {
-
-    document
-        .getElementById(
-            "passwordModal"
-        )
-        .classList.remove(
-            "show"
-        );
-
-
-    document
-        .getElementById(
-            "passwordInput"
-        )
-        .value = "";
-
-
-    document
-        .getElementById(
-            "passwordMessage"
-        )
-        .textContent = "";
-
-};
-
-
-/* =====================================================
-   CHECK PASSWORD
-===================================================== */
-
-window.checkPassword =
-function() {
-
-    const entered =
-        document
-            .getElementById(
-                "passwordInput"
-            )
-            .value;
-
-
-    const message =
-        document.getElementById(
-            "passwordMessage"
-        );
-
-
-    /* ================================================
-       WRONG PASSWORD
-    ================================================ */
-
-    if (
-        entered !==
-        ADD_PASSWORD
-    ) {
-
-        message.className =
-            "message error";
-
-
-        message.textContent =
-            "ACCESS DENIED.";
-
-
-        return;
-
-    }
-
-
-    /*
-       PASSWORD IS CORRECT.
-
-       IMPORTANT:
-       Make copies of the delete information BEFORE
-       closing/resetting the password modal.
-    */
-
-    const authorizedAction =
-        passwordAction;
-
-
-    const authorizedDeleteID =
-        passwordDeleteID;
-
-
-    const authorizedDeleteName =
-        passwordDeleteName;
-
-
-    /*
-       Close password modal.
-    */
-
-    closePassword();
-
-
-    /* ================================================
-       ADD RELATION
-    ================================================ */
-
-    if (
-        authorizedAction ===
-        "add"
-    ) {
-
-        document
-            .getElementById(
-                "addModal"
-            )
-            .classList.add(
-                "show"
+        const passwordModal =
+            document.getElementById(
+                "password-modal"
             );
 
 
-        return;
-
-    }
-
-
-    /* ================================================
-       DELETE RELATION
-    ================================================ */
-
-    if (
-        authorizedAction ===
-        "delete"
-    ) {
-
-        /*
-           THIS IS THE FIX.
-
-           Restore the exact Firebase document ID
-           belonging to the relation that was clicked.
-        */
-
-        deleteRelationID =
-            authorizedDeleteID;
-
-
-        /*
-           Show the person's name.
-        */
-
-        document
-            .getElementById(
-                "deleteName"
-            )
-            .textContent =
-            authorizedDeleteName;
-
-
-        /*
-           Clear old messages.
-        */
-
-        document
-            .getElementById(
-                "deleteMessage"
-            )
-            .textContent = "";
-
-
-        /*
-           Open delete confirmation.
-        */
-
-        document
-            .getElementById(
-                "deleteModal"
-            )
-            .classList.add(
-                "show"
+        const entryModal =
+            document.getElementById(
+                "entry-modal"
             );
 
+
+        const deleteModal =
+            document.getElementById(
+                "delete-modal"
+            );
+
+
+        if (event.target === passwordModal) {
+
+            closePasswordModal();
+
+        }
+
+
+        if (event.target === entryModal) {
+
+            closeEntryModal();
+
+        }
+
+
+        if (event.target === deleteModal) {
+
+            closeDeleteModal();
+
+        }
+
     }
-
-};
-
-
-/* =====================================================
-   CLOSE ADD
-===================================================== */
-
-window.closeAdd =
-function() {
-
-    document
-        .getElementById(
-            "addModal"
-        )
-        .classList.remove(
-            "show"
-        );
-
-
-    document
-        .getElementById(
-            "addMessage"
-        )
-        .textContent = "";
-
-};
-
-
-/* =====================================================
-   CLOSE DELETE
-===================================================== */
-
-window.closeDelete =
-function() {
-
-    document
-        .getElementById(
-            "deleteModal"
-        )
-        .classList.remove(
-            "show"
-        );
-
-
-    /*
-       Clear the selected relation when the
-       confirmation window is closed.
-    */
-
-    deleteRelationID =
-        null;
-
-};
-
-
-/* =====================================================
-   ENTER KEY FOR PASSWORD
-===================================================== */
-
-document
-    .getElementById(
-        "passwordInput"
-    )
-    .addEventListener(
-
-        "keydown",
-
-        function(event) {
-
-            if (
-                event.key ===
-                "Enter"
-            ) {
-
-                checkPassword();
-
-            }
-
-        }
-
-    );
-
-
-/* =====================================================
-   CLICK OUTSIDE PASSWORD
-===================================================== */
-
-document
-    .getElementById(
-        "passwordModal"
-    )
-    .addEventListener(
-
-        "click",
-
-        function(event) {
-
-            if (
-                event.target ===
-                this
-            ) {
-
-                closePassword();
-
-            }
-
-        }
-
-    );
-
-
-/* =====================================================
-   CLICK OUTSIDE ADD
-===================================================== */
-
-document
-    .getElementById(
-        "addModal"
-    )
-    .addEventListener(
-
-        "click",
-
-        function(event) {
-
-            if (
-                event.target ===
-                this
-            ) {
-
-                closeAdd();
-
-            }
-
-        }
-
-    );
-
-
-/* =====================================================
-   CLICK OUTSIDE DELETE
-===================================================== */
-
-document
-    .getElementById(
-        "deleteModal"
-    )
-    .addEventListener(
-
-        "click",
-
-        function(event) {
-
-            if (
-                event.target ===
-                this
-            ) {
-
-                closeDelete();
-
-            }
-
-        }
-
-    );
+);
 
 </script>
-
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
-<footer>
-
-    SITE-66 FOUNDATION DATABASE
-
-    <br><br>
-
-    RELATIONS DATABASE //
-    MERCER
-
-    <br><br>
-
-    UNAUTHORIZED ACCESS IS PROHIBITED.
-
-</footer>
 
 
 </body>
