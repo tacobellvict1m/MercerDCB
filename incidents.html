@@ -1006,10 +1006,14 @@ footer {
 
             <br><br>
 
-            Enter the authorization password
+            Sign in with the authorized editor account
             to continue.
 
         </p>
+
+
+        <label class="modal-label" for="editorEmail">EDITOR EMAIL</label>
+        <input type="email" id="editorEmail" class="modal-input" placeholder="ENTER EDITOR EMAIL" autocomplete="username">
 
 
         <label
@@ -1306,6 +1310,12 @@ import {
     initializeApp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 
 import {
     getFirestore,
@@ -1362,6 +1372,9 @@ const db =
     getFirestore(
         app
     );
+
+const auth = getAuth(app);
+const EDITOR_UID = "qQECg27TQCV54wF9lOs57g55xkh1";
 
 
 const incidentsCollection =
@@ -1866,22 +1879,9 @@ async function() {
 ===================================================== */
 
 
-/*
-=====================================================
-CHANGE YOUR PASSWORD HERE
-=====================================================
 
-Current password:
 
-Mercer66
 
-Change the text between the quotes if you want
-a different password.
-=====================================================
-*/
-
-const INCIDENT_PASSWORD =
-    "Mercer66";
 
 
 let passwordAction =
@@ -1996,39 +1996,30 @@ function() {
 ===================================================== */
 
 window.checkPassword =
-function() {
+async function() {
 
-    const entered =
-        document
-            .getElementById(
-                "passwordInput"
-            )
-            .value;
+    const email = document.getElementById("editorEmail").value.trim();
+    const password = document.getElementById("passwordInput").value;
+    const message = document.getElementById("passwordMessage");
 
-
-    const message =
-        document.getElementById(
-            "passwordMessage"
-        );
-
-
-    if (
-        entered !==
-        INCIDENT_PASSWORD
-    ) {
-
-        message.className =
-            "message error";
-
-
-        message.textContent =
-            "ACCESS DENIED.";
-
-
+    if (!email || !password) {
+        message.className = "message error";
+        message.textContent = "ENTER YOUR EDITOR EMAIL AND PASSWORD.";
         return;
-
     }
 
+    try {
+        const credential = await signInWithEmailAndPassword(auth, email, password);
+        if (credential.user.uid !== EDITOR_UID) {
+            await signOut(auth);
+            throw new Error("This account is not an authorized editor.");
+        }
+    } catch (error) {
+        console.error("EDITOR SIGN-IN ERROR:", error);
+        message.className = "message error";
+        message.textContent = "SIGN-IN FAILED OR ACCOUNT NOT AUTHORIZED.";
+        return;
+    }
 
     /* PASSWORD CORRECT */
 
